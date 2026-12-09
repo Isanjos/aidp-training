@@ -85,8 +85,19 @@ Se o OCI recusar a operação, informe a etapa e o erro retornado.
 ### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A3</span> Prepare o ambiente para a turma e conecte seu Claude
 
 1. Se precisar criar o cluster pelo Claude, [instale o Ask AIDP](#ParatodosConecteoClaudeaoAIDP) primeiro. Crie ou reutilize o workspace e o cluster Spark do [Laboratório 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform).
-2. Se faltar acesso no **Workbench**, abra **Workspaces → ⋯ → Permissions → New Permission** e dê à turma `USER` no workspace do workshop. Abra **Compute → cluster → Permissions → New Permission** e dê `Read` para consultar e anexar notebooks ao cluster. Se a turma precisar iniciar ou parar o cluster, use `Use`. [Permissões do Workbench](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/permissions-model.html)
-3. [Copie a região e os três IDs](#ParatodosOndecopiarosIDs) e passe esses quatro dados à turma. Com seu próprio perfil OCI, [conecte seu Claude e teste o acesso](#ParatodosConecteoClaudeaoAIDP) também.
+2. [Copie a região e os três IDs](#ParatodosOndecopiarosIDs) e passe esses quatro dados à turma. Com seu próprio perfil OCI, [conecte seu Claude e teste o acesso](#ParatodosConecteoClaudeaoAIDP) também.
+
+<details markdown="1">
+<summary><strong>Só se o teste falhar por falta de acesso no Workbench</strong></summary>
+
+O `manage ai-data-platforms` vale para a instância no OCI. O Workbench controla o acesso ao workspace e ao cluster. Se o teste da turma passar, siga com o workshop.
+
+- **Workspace** → em **Workspaces → ⋯ → Permissions → New Permission**, conceda `USER` à turma.
+- **Cluster** → em **Compute → cluster → Permissions → New Permission**, conceda `Read` para consultar e anexar notebooks ou `Use` se a turma também for iniciar ou parar o cluster.
+
+[Permissões do Workbench](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/permissions-model.html)
+
+</details>
 
 ## B. Vou usar o AIDP já criado
 
