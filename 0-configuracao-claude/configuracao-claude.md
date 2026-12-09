@@ -1,5 +1,11 @@
 # Laboratório 0 — Configuração Claude
 
+<div role="list" aria-label="Roteiro do laboratório" style="display:flex;flex-wrap:wrap;gap:8px;margin:1em 0 1.5em;color:#213d34">
+  <div role="listitem" style="flex:1 1 160px;background:#e8f2ed;border-radius:8px;padding:10px 14px"><strong>1. Claude Code</strong><br>Cole o prompt</div>
+  <div role="listitem" style="flex:1 1 160px;background:#e8f2ed;border-radius:8px;padding:10px 14px"><strong>2. Console OCI</strong><br>Copie os dados</div>
+  <div role="listitem" style="flex:1 1 160px;background:#e8f2ed;border-radius:8px;padding:10px 14px"><strong>3. Conexão AIDP</strong><br>Confira o resultado</div>
+</div>
+
 ## 1. Cole este prompt no Claude Code
 
 Abra uma sessão **local** do Claude Code com sua conta conectada. Preencha os campos entre `< >` com os dados da seção seguinte.
@@ -30,15 +36,37 @@ Se precisar reabrir o Claude Code, peça que o Claude indique como iniciar a nov
 
 ## 2. Encontre os dados no OCI
 
-| Informação | Onde encontrar |
-| --- | --- |
-| **Região e OCID da instância AIDP** | No Console OCI, selecione a região da instância. Em **Analytics & AI → AI Data Platform Workbench**, escolha o compartimento, abra a instância e copie o **OCID** nos detalhes. |
-| **ID do workspace** | No Workbench, abra **Workspaces** e clique em **⋯ → Copy ID** na linha do workspace. |
-| **ID do cluster Spark** | No workspace, abra **Compute → Clusters** e clique em **⋯ → Copy ID** na linha do cluster. |
-| **Perfil OCI** | Use o nome entre colchetes no arquivo local `~/.oci/config`, como `DEFAULT`. Se ainda não tiver um perfil, confirme com o instrutor se deve usar chave de API ou token de sessão. |
+<div role="list" aria-label="Onde encontrar os dados" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin:1em 0;color:#213d34">
+  <div role="listitem" style="background:#f3f6f3;border-left:4px solid #38624e;border-radius:6px;padding:14px">
+    <strong>Região e OCID da instância</strong><br>
+    Console OCI → Analytics &amp; AI → AI Data Platform Workbench<br>
+    Escolha a região e o compartimento. Abra a instância e copie o <strong>OCID</strong>.
+  </div>
+  <div role="listitem" style="background:#f3f6f3;border-left:4px solid #38624e;border-radius:6px;padding:14px">
+    <strong>ID do workspace</strong><br>
+    Workbench → Workspaces<br>
+    Na linha do seu workspace, clique em <strong>⋯ → Copy ID</strong>.
+  </div>
+  <div role="listitem" style="background:#f3f6f3;border-left:4px solid #38624e;border-radius:6px;padding:14px">
+    <strong>ID do cluster Spark</strong><br>
+    Seu workspace → Compute → Clusters<br>
+    Na linha do seu cluster, clique em <strong>⋯ → Copy ID</strong>.
+  </div>
+  <div role="listitem" style="background:#f3f6f3;border-left:4px solid #38624e;border-radius:6px;padding:14px">
+    <strong>Perfil OCI</strong><br>
+    No seu computador, abra <code>~/.oci/config</code>.<br>
+    Copie apenas o nome entre colchetes, como <code>DEFAULT</code>.
+  </div>
+</div>
 
-Cole somente o nome do perfil. Mantenha a chave privada, o token e o conteúdo do arquivo OCI no seu computador. [Acesso à instância](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/get-started-oracle-ai-data-platform.html) · [Como copiar IDs](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/known-issues.html) · [Configuração do Ask AIDP](https://github.com/oracle-samples/oracle-aidp-samples/tree/main/ai/claude-code-plugins/ask-aidp#configure)
+Se ainda não tiver um perfil, confirme com o instrutor se deve usar chave de API ou token de sessão. Mantenha a chave privada, o token e o conteúdo do arquivo OCI no seu computador. [Acesso à instância](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/get-started-oracle-ai-data-platform.html) · [Como copiar IDs](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/known-issues.html) · [Configuração do Ask AIDP](https://github.com/oracle-samples/oracle-aidp-samples/tree/main/ai/claude-code-plugins/ask-aidp#configure)
 
 ## 3. Confira o resultado
 
-O teste passa quando o Claude retorna os nomes do workspace e do cluster com `exitCode: 0` nas duas consultas. Um cluster `STOPPED` ainda pode ser consultado. Para rodar notebooks depois, ele precisa estar `ACTIVE`.
+<div style="background:#e8f2ed;border-left:4px solid #38624e;border-radius:6px;color:#213d34;padding:14px;margin:1em 0">
+  <strong>Conexão confirmada</strong><br>
+  ✓ Workspace identificado · <code>exitCode: 0</code><br>
+  ✓ Cluster identificado · <code>exitCode: 0</code>
+</div>
+
+Um cluster `STOPPED` ainda pode ser consultado. Para rodar notebooks depois, ele precisa estar `ACTIVE`.
