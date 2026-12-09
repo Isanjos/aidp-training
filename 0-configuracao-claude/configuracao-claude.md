@@ -84,11 +84,26 @@ Se o OCI recusar a operação, informe a etapa e o erro retornado.
 </copy>
 ```
 
-**Avance quando a instância estiver `Active`.** Para criar pelo Console, siga o [Laboratório 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform).
+<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<summary><strong>Caminho manual · Criar a instância no Console OCI</strong></summary>
+
+1. No Console, abra **Analytics & AI → AI Data Platform → Create AI Data Platform instance**.
+2. Selecione o compartimento do workshop, nomeie a instância e use **workspace01** como workspace inicial.
+3. Confira **Add Policies**, deixe **AI Features** para a etapa de agentes e clique em **Create**.
+
+![Menu Analytics & AI com AI Data Platform](images/link_aidp.png)
+
+![Formulário com nome da instância e workspace inicial](images/form01.png)
+
+![Opções de Lakehouse, Add Policies e botão Create](images/form02.png)
+
+</details>
+
+**Avance quando a instância estiver `Active`.**
 
 ### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A3</span> Compartilhe o ambiente e teste seu Claude
 
-1. **Prepare o workspace e o cluster Spark** no [Laboratório 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform). Se for criar o cluster no Claude, [instale o Ask AIDP](#ParatodosConecteoClaudeaoAIDP) primeiro.
+1. **Prepare o workspace e o cluster Spark** no [Laboratório 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform#1Prepareoworkspaceeocluster). Se for criar o cluster no Claude, [instale o Ask AIDP](#ParatodosConecteoClaudeaoAIDP) primeiro.
 2. **Envie os dados à turma.** [Veja onde copiar](#ParatodosOndecopiarosIDs) a região, o OCID da instância, o ID do workspace e o ID do cluster.
 3. **Teste com sua própria conta.** [Conecte seu Claude Code](#ParatodosConecteoClaudeaoAIDP) usando esses dados.
 
