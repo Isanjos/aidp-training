@@ -75,7 +75,8 @@ Modalidade aprovada (Always Free ou paga com ECPU e armazenamento definidos): <S
 OCID do segredo OCI Vault existente com a senha ADMIN: <SUBSTITUA AQUI>
 Procure o banco pelo nome e reutilize se for compatível. Se precisar criar, execute
 oci db autonomous-database create, com workload Lakehouse (LH), versão 26ai e --secret-id.
-Respeite a modalidade indicada. Se ela não estiver disponível, explique a opção do Console.
+Respeite a modalidade indicada. Se a região não oferecer essa modalidade ou se ECPU e armazenamento
+de uma modalidade paga estiverem em aberto, peça os valores antes de criar.
 Acompanhe até AVAILABLE e retorne o nome, a versão, o estado e o OCID do banco.
 </copy>
 ```
@@ -84,7 +85,7 @@ Acompanhe até AVAILABLE e retorne o nome, a versão, o estado e o OCID do banco
 
 ![Link ADB](images/link_adb.png)
 
-Crie um Autonomous Database utilizando as seguintes configurações.
+No Console, crie um **Autonomous AI Database Serverless** com workload **Lakehouse**. Escolha a modalidade **Always Free**, se disponível no compartimento e na região do workshop, ou use ECPU e armazenamento aprovados pelo instrutor para a modalidade paga.
 
 ![Form01_ADB](images/form01_adb.png)
 
@@ -92,7 +93,7 @@ Crie um Autonomous Database utilizando as seguintes configurações.
 
 ![Form02_ADB](images/form02_adb.png)
 
-> **⚠️ ATENÇÃO:** A sugestão é utilizar a senha **WORKSHOPsec2019##**; contudo, você pode escolher outra senha, se desejar. O restante das configurações pode permanecer no padrão; em seguida, clique em **Create**.
+Defina uma senha **ADMIN** única no Console. Confira a modalidade, a capacidade e o armazenamento e clique em **Create**. A senha visível no print é um exemplo de preenchimento.
 
 ![Form03_ADB](images/form03_adb.png)
 
@@ -175,7 +176,7 @@ Na tela de detalhes do seu Autonomous Database, clique em **Database Connection*
 
 ![autonomous_connection](images/autonomous_connection.png)
 
-> **⚠️ ATENÇÃO:** A sugestão é utilizar a senha **WORKSHOPsec2019##**, contudo você pode escolher um outra senha se assim desejar.
+Defina uma senha própria para proteger a wallet e guarde-a localmente.
 
 Dê o nome de **adb01** ao catálogo, faça o upload da wallet no formulário do AIDP, escolha o serviço **Medium** e preencha as demais informações conforme o print abaixo.
 
