@@ -8,7 +8,7 @@
 
 ## 1. Cole este prompt no Claude Code
 
-Abra uma sessão **local** do Claude Code com sua conta conectada. Preencha os campos entre `< >` com os dados da seção seguinte.
+Abra uma sessão **local** do Claude Code com sua conta conectada. Troque cada `<SUBSTITUA AQUI>` pelo valor indicado na linha. Os prints abaixo mostram onde copiar cada ID.
 
 ```text
 Instale os plugins do Oracle AI Data Platform deste repositório no meu Claude Code:
@@ -20,13 +20,13 @@ Se faltar o comando aidp, instale o CLI e o SDK da mesma versão do release ofic
 https://github.com/oracle/aidataplatform-sdk/releases
 
 Configure o Ask AIDP com os dados abaixo e com meu perfil OCI local.
-Região da instância: <região, por exemplo sa-saopaulo-1>
-OCID da instância AIDP: <OCID>
-ID do workspace: <workspace ID>
-ID do cluster Spark: <cluster ID>
-Perfil OCI: <nome do perfil, por exemplo DEFAULT>
+Região da instância: <SUBSTITUA AQUI>
+OCID da instância AIDP: <SUBSTITUA AQUI>
+ID do workspace: <SUBSTITUA AQUI>
+ID do cluster Spark: <SUBSTITUA AQUI>
+Perfil OCI: <SUBSTITUA AQUI>
 
-Use o endpoint regional https://aidp.<região>.oci.oraclecloud.com.
+Monte o endpoint da API usando a região informada, como https://aidp.sa-saopaulo-1.oci.oraclecloud.com.
 Se eu precisar fazer login no OCI ou reabrir o Claude Code, me diga em qual etapa.
 Execute aidp_check_connection com includeCluster=true e mostre o nome e o estado
 do workspace e do cluster. Faça apenas consultas de leitura.
@@ -36,32 +36,27 @@ Se precisar reabrir o Claude Code, peça que o Claude indique como iniciar a nov
 
 ## 2. Encontre os dados no OCI
 
-<div>
-<div role="list" aria-label="Onde encontrar os dados" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin:1em 0;color:#213d34">
-  <div role="listitem" style="background:#f3f6f3;border-left:4px solid #38624e;border-radius:6px;padding:14px">
-    <strong>Região e OCID da instância</strong><br>
-    Console OCI → Analytics &amp; AI → AI Data Platform Workbench<br>
-    Escolha a região e o compartimento. Abra a instância e copie o <strong>OCID</strong>.
-  </div>
-  <div role="listitem" style="background:#f3f6f3;border-left:4px solid #38624e;border-radius:6px;padding:14px">
-    <strong>ID do workspace</strong><br>
-    Workbench → Workspaces<br>
-    Na linha do seu workspace, clique em <strong>⋯ → Copy ID</strong>.
-  </div>
-  <div role="listitem" style="background:#f3f6f3;border-left:4px solid #38624e;border-radius:6px;padding:14px">
-    <strong>ID do cluster Spark</strong><br>
-    Seu workspace → Compute → Clusters<br>
-    Na linha do seu cluster, clique em <strong>⋯ → Copy ID</strong>.
-  </div>
-  <div role="listitem" style="background:#f3f6f3;border-left:4px solid #38624e;border-radius:6px;padding:14px">
-    <strong>Perfil OCI</strong><br>
-    No seu computador, abra <code>~/.oci/config</code>.<br>
-    Copie apenas o nome entre colchetes, como <code>DEFAULT</code>.
-  </div>
-</div>
-</div>
+### OCID e região da instância AIDP
 
-Se ainda não tiver um perfil, confirme com o instrutor se deve usar chave de API ou token de sessão. Mantenha a chave privada, o token e o conteúdo do arquivo OCI no seu computador. [Acesso à instância](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/get-started-oracle-ai-data-platform.html) · [Como copiar IDs](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/known-issues.html) · [Configuração do Ask AIDP](https://github.com/oracle-samples/oracle-aidp-samples/tree/main/ai/claude-code-plugins/ask-aidp#configure)
+No Console OCI, abra **Analytics & AI → AI Data Platform**. Selecione a região e o compartimento da instância. Na linha da instância, clique em **⋯ → Copy OCID**. Use a região que aparece no topo do Console no campo **Região da instância** do prompt.
+
+![Console OCI. Seta 1 aponta para o menu de três pontos da instância. Seta 2 aponta para Copy OCID.](images/copiar-instancia.jpg)
+
+### ID do workspace
+
+Abra o Workbench pelo nome da instância. No menu lateral, abra **Workspaces**. Na linha do workspace que você vai usar, clique em **⋯ → Copy Id**.
+
+![Workbench. Seta 1 aponta para o menu de três pontos do workspace. Seta 2 aponta para Copy Id.](images/copiar-workspace.jpg)
+
+### ID do cluster Spark
+
+Abra esse mesmo workspace e vá em **Compute → Clusters**. Na linha do cluster Spark, clique em **⋯ → Copy Id**.
+
+![Workbench. Seta 1 aponta para o menu de três pontos do cluster Spark. Seta 2 aponta para Copy Id.](images/copiar-cluster.jpg)
+
+### Perfil OCI
+
+No seu computador, abra `~/.oci/config` e use apenas o nome do perfil entre colchetes, como `DEFAULT`. Se ainda não tiver um perfil, confirme com o instrutor se deve usar chave de API ou token de sessão. [Configuração do Ask AIDP](https://github.com/oracle-samples/oracle-aidp-samples/tree/main/ai/claude-code-plugins/ask-aidp#configure)
 
 ## 3. Confira o resultado
 
