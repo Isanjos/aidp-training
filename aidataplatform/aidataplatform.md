@@ -23,9 +23,29 @@ O que você aprenderá:
 
 # **Parte 1 - Hands On AI Data Platform**
 
+Abra o Claude Code local na pasta do workshop ou envie ao Claude o link do Markdown. Use a mesma sessão para aproveitar os nomes já resolvidos. Se já concluiu o Laboratório 0, reutilize a conexão. Se estiver começando do zero, siga a instalação e a autenticação do Laboratório 0. Depois de criar a instância, informe ao Claude a região, o OCID e o workspace inicial. Complete o teste de conexão da etapa 8 quando o cluster da etapa 6 estiver disponível. [Markdown do Laboratório 1](https://github.com/Isanjos/aidp-training/blob/main/aidataplatform/aidataplatform.md)
+
+Substitua cada `<SUBSTITUA AQUI>` pelo valor da linha, quando aparecer. Os prompts usam o ambiente do workshop. Use o perfil OCI local e forneça senhas e wallets apenas nos controles seguros do Console ou em uma credencial já configurada.
+
 ## **1️⃣ Preparação da infraestrutura**
 
 Antes de iniciar o Hands On, prepare os recursos necessários:
+
+**Faça no Claude · Instância AIDP**
+
+```text
+<copy>
+Prepare uma instância Oracle AI Data Platform para o Laboratório 1.
+Região OCI: <SUBSTITUA AQUI>
+Compartimento OCI: <SUBSTITUA AQUI>
+Nome da instância: <SUBSTITUA AQUI>
+Nome do workspace inicial: workspace01
+Use o perfil OCI local e verifique se já existe uma instância nesse compartimento.
+Se precisar criar, mostre a configuração e aguarde minha confirmação antes de provisionar
+ou alterar políticas IAM. Se o OCI CLI não oferecer essa operação, indique o caminho no Console.
+Ao concluir, mostre o estado, a região e o OCID da instância.
+</copy>
+```
 
 1.  Crie **uma instância AI Data Platform**.
 ![Link AIDP](images/link_aidp.png)
@@ -37,6 +57,17 @@ Dê um nome à sua instância e ao seu workspace e escolha as políticas padrão
 ![Form02](images/form02.png)
 
 > **⚠️ ATENÇÃO:** A criação da sua instância AIDP deve demorar cerca de uns 10 minutos para conclusão.
+
+**Faça no Claude · Autonomous Database 26ai**
+
+```text
+<copy>
+Verifique se há um Autonomous Database 26ai compatível com este laboratório.
+Se for necessário criar, mostre a configuração conforme o Laboratório 1 e aguarde minha
+confirmação. Oriente o preenchimento da senha no Console ou o uso de um segredo OCI Vault já
+configurado. Confirme a versão, a conectividade e o estado do banco antes da integração com o AIDP.
+</copy>
+```
 
 2.  Crie **um Autonomous Database**
 
@@ -56,6 +87,15 @@ Crie um Autonomous Database utilizando as seguintes configurações.
 
 > **⚠️ ATENÇÃO:** A criação da sua instância do Autonomous Database deve demorar cerca de 5 minutos para ser concluída.
 
+**Faça no Claude · Catálogo Standard**
+
+```text
+<copy>
+Use Ask AIDP com a conexão do Laboratório 0. Crie ou reutilize o catálogo Standard demo.
+Confirme pelo AIDP o nome, o tipo e se o schema default está disponível.
+</copy>
+```
+
 3.  Retorne à instância do AIDP e crie **um catálogo Standard**.
 
 ![caminho_aidp01](images/caminho_aidp01.png)
@@ -64,17 +104,56 @@ Clique em **Master Catalog**, depois em **Create Catalog**, dê o nome **demo** 
 
 ![catalog_create](images/catalog_create.png)
 
+**Faça no Claude · Volume vol01**
+
+```text
+<copy>
+Crie ou reutilize o volume virtual Standard vol01 no schema default do catálogo demo.
+Confirme o caminho /Volumes/demo/default/vol01 e se posso acessá-lo no workspace do laboratório.
+</copy>
+```
+
 4.  Clique no catálogo demo, no schema default, escolha volumes e crie **um volume virtual Standard** clicando no botão de + (próximo ao campo de filtragem). Dê o nome de vol01
 
 ![volume01](images/volume01.png)
 
-5.  Agora clique na aba do canto esquerdo em workspace, e crie **um Workspace** clicando no botão de + (próximo ao campo de filtragem). Dê o nome de workspace01.
+**Faça no Claude · Workspace workspace01**
+
+```text
+<copy>
+Crie ou reutilize o workspace workspace01 na instância do laboratório com acesso ao catálogo demo.
+Confirme o resultado e informe o ID do workspace para as próximas etapas.
+</copy>
+```
+
+5.  Em **Workspaces**, abra **workspace01** se ele já foi criado junto com a instância. Caso contrário, clique em **+** e crie o workspace com esse nome.
 
 ![workspace01](images/workspace01.png)
+
+**Faça no Claude · Cluster Spark spark01**
+
+```text
+<copy>
+No workspace workspace01, verifique se o cluster Spark spark01 já existe.
+Se for preciso criar ou iniciar o cluster, mostre a configuração e aguarde minha confirmação.
+Depois, confirme o ID e se ele está ACTIVE para executar os notebooks.
+</copy>
+```
 
 6.  Após concluida a criação do workspace, clique no mesmo, e na aba do canto esquerdo selecione compute. Crie **um cluster Spark**, clicando no botão de + (próximo ao campo de filtragem). Dê o nome de spark01.
 
 ![compute_spark01](images/compute_spark01.png)
+
+**Faça no Claude · Conexão adb01**
+
+```text
+<copy>
+Configure o catálogo externo adb01 para o Autonomous Database 26ai do laboratório,
+usando o serviço Medium. Use uma conexão ou credencial segura existente, se disponível.
+Se precisar informar a wallet ou a senha, guie-me no formulário Master Catalog → Create Catalog
+→ External. Depois, valide a conexão com uma consulta de leitura e mostre o resultado.
+</copy>
+```
 
 7.  Faça a integração do Autonomous Database com o AIDP, através da aba Master Catalog
 
@@ -90,9 +169,31 @@ Dê o nome de **adb01** ao catálogo, faça o upload da wallet no formulário do
 
 ![aidp_adb_connect](images/aidp_adb_connect.png)
 
+**Faça no Claude · Teste de conexão antes de começar**
+
+```text
+<copy>
+Use Ask AIDP para executar aidp_check_connection com includeCluster=true no workspace workspace01
+e no cluster spark01. Localize os IDs pelos nomes autorizados nesta sessão ou peça os campos que faltam.
+Confirme os nomes e estados. Se o cluster estiver parado, avise antes de tentar executar notebooks.
+</copy>
+```
+
 8.  Inicie o Hands On.
 
 ## **2️⃣ Criação da camada Bronze**
+
+**Faça no Claude · Ingestão Bronze**
+
+```text
+<copy>
+No workspace workspace01, crie e execute notebook_bronze no cluster spark01. Use a célula Bronze
+deste Markdown e os arquivos do workshop orders.csv, customers.csv e politica_trocas.pdf.
+Grave os arquivos no volume /Volumes/demo/default/vol01. Leia os CSVs com cabeçalho e separador ponto
+e vírgula. Grave demo.bronze.orders e demo.bronze.customers como Delta. Se já houver tabelas ou arquivos
+com esses nomes, confirme o destino antes de substituir. Mostre as duas contagens e confirme o PDF.
+</copy>
+```
 
 No canto esquerdo da tela, clique em workspace01, e crie um novo notebook clicando no botão de + (próximo ao campo de filtragem). O primeiro passo será fazer o download dos arquivos `orders.csv` e `customers.csv`, carregá-los com Spark e persistir os dados como tabelas Delta na camada Bronze.
 
@@ -170,6 +271,17 @@ Caso tenha sucesso, o seguinte log será apresentado na tela.
 
 ### **➡️ Análise exploratória da camada Bronze**
 
+**Faça no Claude · Qualidade da Bronze**
+
+```text
+<copy>
+Adicione uma célula de qualidade ao notebook_bronze e execute apenas essa célula.
+Reporte estrutura, amostras com e-mails ocultos, contagens, nulos, mínimos, máximos e médias de
+ORDER_TOTAL, COST_OF_DELIVERY e CREDIT_LIMIT. Confira duplicidades por CUSTOMER_ID e ORDER_ID em
+orders e por CUSTOMER_ID em customers. Use as tabelas demo.bronze do laboratório.
+</copy>
+```
+
 Após o carregamento, clique no botão **+ Add a new cell** (logo abaixo do parágrafo existente no notebook) para adicionar uma nova célula e executar verificações de estrutura, amostras, valores nulos, estatísticas e duplicidades.
 
 Copie e cole o código abaixo em uma nova célula do notebook e pressione **Ctrl + Enter** para executar apenas essa célula.
@@ -237,6 +349,18 @@ Caso a execução tenha sucesso, os seguintes resultados aparecerão com a anál
 
 ## **3️⃣ Criação da camada Silver**
 
+**Faça no Claude · Transformação Silver**
+
+```text
+<copy>
+No workspace workspace01, crie e execute notebook_silver no spark01. Use o código da etapa Silver
+deste Markdown. Faça o inner join de demo.bronze.orders e demo.bronze.customers por CUSTOMER_ID.
+Mantenha CUSTOMER_CLASS do cadastro e renomeie a classe de orders para ORDER_CUSTOMER_CLASS.
+Grave demo.silver.customers_orders em Delta. Confirme antes de substituir uma tabela existente.
+Mostre o esquema, a contagem resultante e quantos pedidos ficaram sem correspondência.
+</copy>
+```
+
 Seguindo os mesmos passos da etapa anterior, crie um novo notebook para a camada Silver. Dê o nome de **notebook_silver**. Nesta etapa, as tabelas `orders` e `customers` da Bronze são combinadas pelo campo `CUSTOMER_ID`.
 
 ``` python
@@ -281,6 +405,16 @@ df_silver.show(10, truncate=False)
 
 ### **➡️ Análise exploratória da Silver**
 
+**Faça no Claude · Qualidade da Silver**
+
+```text
+<copy>
+Adicione e execute apenas uma célula de análise em notebook_silver. Para demo.silver.customers_orders,
+mostre contagem de linhas e colunas, nulos por coluna, ORDER_ID duplicado, clientes distintos e
+estatísticas descritivas. Retorne o resumo sem mostrar valores de e-mail.
+</copy>
+```
+
 Conforme o notebook anterior, crie uma nova célula ainda dentro do **notebook_silver** e cole o conteúdo abaixo:
 ``` python
 import pyspark.sql.functions as F
@@ -313,6 +447,18 @@ df_analyze.describe().show(truncate=False)
 ![notebook07](images/notebook07.png)
 
 ## **4️⃣ Criação da camada Gold**
+
+**Faça no Claude · Indicadores Gold**
+
+```text
+<copy>
+No workspace workspace01, crie e execute notebook_gold no spark01. A partir de
+demo.silver.customers_orders, normalize CUSTOMER_CLASS em CUSTOMER_CLASS_NORM com maiúsculas e
+espaços padronizados. Agrupe por classe e calcule total_orders, total_sales e avg_order_value,
+arredondando vendas e ticket médio para duas casas. Grave demo.gold.customer_class_agg_review em Delta,
+com confirmação se já existir. Mostre os indicadores e confira a contagem de pedidos contra a Silver.
+</copy>
+```
 
 Seguindo os mesmos passos da etapa anterior, crie um novo notebook chamado **notebook_gold**. A camada Gold normaliza `CUSTOMER_CLASS` e agrega os pedidos para produzir indicadores de quantidade, vendas e ticket médio.
 
@@ -363,6 +509,18 @@ spark.table("demo.gold.customer_class_agg_review").show(truncate=False)
 
 ## **5️⃣ Escrita no Autonomous Database**
 
+**Faça no Claude · Replicação para o Autonomous Database**
+
+```text
+<copy>
+Crie notebook_adb no workspace workspace01. Antes de gravar, confirme o catálogo externo adb01
+e verifique se as tabelas de destino já existem. Replique demo.silver.customers_orders para
+adb01.ADMIN.CUSTOMERS_ORDERS e demo.gold.customer_class_agg_review para adb01.ADMIN.CUSTOMER_CLASS_AGG_REVIEW.
+Se já houver tabela de destino, apresente uma estratégia de atualização e aguarde minha confirmação.
+Execute no spark01 e compare as contagens da origem e do destino.
+</copy>
+```
+
 Por fim, vamos replicar e escrever as tabelas `demo.silver.customers_orders` e `demo.gold.customer_class_agg_review` no Autonomous Database mapeado anteriormente. Outros exemplos podem ser encontrados na página https://github.com/oracle-samples/oracle-aidp-samples/tree/main
 
 Crie um novo notebook e dê o nome de **notebook_adb**; copie e cole o código abaixo.
@@ -397,12 +555,23 @@ print("Gold carregada com sucesso!")
 ```
 ![notebook09](images/notebook09.png)
 
+**Faça no Claude · Validação no Autonomous Database**
+
+```text
+<copy>
+Adicione e execute só a célula de validação do notebook_adb. Use o conector aidataplatform com
+catalog.id adb01 e SQL enviado ao banco. Teste CUSTOMER_ID = 749998 na tabela CUSTOMERS_ORDERS
+e CUSTOMER_CLASS_NORM = 'PRIME' em CUSTOMER_CLASS_AGG_REVIEW. Retorne se cada filtro encontrou
+registros, com as contagens.
+</copy>
+```
+
 Apenas para teste, crie uma nova célula e faça uma consulta nas tabelas recém-carregadas no Autonomous Database. Copie e cole o código abaixo:
 
 ``` python
 alh_df_silver = spark.read.format("aidataplatform") \
     .option("catalog.id", "adb01") \
-    .option("pushdown.sql", "SELECT * FROM ADMIN.CUSTOMERS_ORDERS WHERE CUSTOMER_ID = 11") \
+    .option("pushdown.sql", "SELECT * FROM ADMIN.CUSTOMERS_ORDERS WHERE CUSTOMER_ID = 749998") \
     .load()
 
 alh_df_silver.show()
@@ -418,6 +587,16 @@ alh_df_gold.show()
 
 ## **6️⃣ Orquestração com Workflow**
 
+**Faça no Claude · Criação do workflow**
+
+```text
+<copy>
+Crie ou reutilize job01 no workspace workspace01 usando spark01. Configure as dependências
+notebook_bronze → notebook_silver → notebook_gold → notebook_adb. Confirme os caminhos dos notebooks,
+a ordem e o tratamento da etapa ADB quando as tabelas já existem. Retorne o ID do job.
+</copy>
+```
+
 Por fim, clique no canto esquerdo em **Workflow > Create Job**, dê o nome de **job01** e configure as quatro atividades em sequência, associando cada uma aos notebooks criados para as camadas:
 
 ``` text
@@ -426,11 +605,33 @@ notebook_bronze  ->  notebook_silver  ->  notebook_gold  ->  notebook_adb
 
 ![workflow01](images/workflow01.png)
 
-Execute o workflow, acompanhe a execução e valide os resultados de cada atividade na aba run.
+**Faça no Claude · Execução e acompanhamento do workflow**
+
+```text
+<copy>
+Verifique que job01 pode rodar com segurança sobre os destinos existentes. Se notebook_adb ainda criar
+tabelas que já existem, pare e indique o ajuste necessário. Quando a estratégia estiver definida,
+execute job01, acompanhe até o estado final e mostre o ID da execução e o estado das quatro tarefas.
+Se falhar, indique a primeira tarefa com erro.
+</copy>
+```
+
+Antes de executar, confira os destinos de `notebook_adb`. Se já executou esse notebook na etapa 5, as tabelas do ADB já existem e o código de criação inicial vai falhar ao tentar criá-las novamente. Use o prompt acima para definir e validar a atualização dos destinos antes da reexecução. Depois, acompanhe as quatro tarefas na aba **Runs**.
 
 ![workflow02](images/workflow02.png)
 
 ![workflow03](images/workflow03.png)
+
+**Faça no Claude · Agendamento opcional**
+
+```text
+<copy>
+Prepare um agendamento para job01 depois de validar uma reexecução bem-sucedida.
+Frequência e horário: <SUBSTITUA AQUI>
+Fuso horário: <SUBSTITUA AQUI>
+Mostre a próxima execução prevista e aguarde minha confirmação antes de ativar o agendamento.
+</copy>
+```
 
 Caso haja interesse em agendar a execução do workflow, isso pode ser feito na aba de configuração do job, clicando em **Details** e **Schedule**. O job também pode ser acionado por meio de APIs e SDKs.
 
@@ -440,9 +641,30 @@ Caso haja interesse em agendar a execução do workflow, isso pode ser feito na 
 
 Uma vez que tenhamos os datasets populados dentro do AIDP conseguimos criar facilmente agents. Nosso agent terá o objetivo de responder perguntas sobre os clientes da base processada e nossa politica de devolução de produtos.
 
+**Faça no Claude · Habilitação de AI Features**
+
+```text
+<copy>
+Verifique se AI Features está ativo na instância do laboratório e se o banco habilitado é compatível.
+Se precisar habilitar, guie-me em Home → Enable AI Features com o Autonomous AI Lakehouse compatível
+com esta instância. Confirme o estado antes de partir para a Knowledge Base.
+</copy>
+```
+
 Primeiramente vamos habilitar o uso dos agents dentro da nossa instância AIDP. Clique na home do AIDP no canto esquerdo e na tela enable AI Features, utilize o banco de dados criado anteriormente para habilitação da funcionalidade
 
 ![ajuste01](images/ajuste01.png)
+
+**Faça no Claude · Knowledge Base e ingestão do PDF**
+
+```text
+<copy>
+Crie ou reutilize a Knowledge Base pdf01 em demo.default. Use o volume vol01 como fonte e limite
+a ingestão a politica_trocas.pdf, se o ambiente permitir selecionar arquivos. Se não permitir,
+use uma fonte dedicada ao PDF, sem indexar os CSVs de clientes. Acompanhe a ingestão e valide uma
+busca por formas de reembolso. Se a API não estiver disponível, guie os cliques no Workbench.
+</copy>
+```
 
 vamos criar a nossa knowledge base. No canto esquerdo clique em Master Catalog e no catalogo demo
 
@@ -456,6 +678,16 @@ Dentro da knowledge base pdf01, clique no botão de + (proximo ao filtro) e adic
 
 ![cat03](images/cat03.png)
 
+**Faça no Claude · Criação do agent01**
+
+```text
+<copy>
+No workspace workspace01, crie ou reutilize o Agent Flow agent01. Confira que a definição está no
+workspace certo e mostre seu estado. Use os recursos disponíveis no meu Workbench ou guie os cliques
+se a operação não estiver exposta pela ferramenta.
+</copy>
+```
+
 Feita a etapa do knowledge base, vamos seguir com a criação do agent. Clique no canto esquerdo (dentro do seu workspace) em agents e depois no botão de + próximo ao campo de filtro
 
 ![agent01](images/agent01.png)
@@ -464,9 +696,29 @@ Dê o nome de agent01 e clique em criar
 
 ![agent02](images/agent02.png)
 
+**Faça no Claude · AI Compute do agente**
+
+```text
+<copy>
+Localize um AI Compute compatível para agent01. Se precisar criar ou iniciar um, mostre o destino e a
+configuração e aguarde minha confirmação. Confirme o estado e use esse compute para o teste do agente.
+</copy>
+```
+
 No canto superior direito, clique em Create a new AI Compute, deixe rodando a criação e dê sequência ao workshop
 
 ![agent08](images/agent08.png)
+
+**Faça no Claude · Configuração das ferramentas SQL e RAG**
+
+```text
+<copy>
+Configure agent01 com Chat Trigger, Executor Agent e duas ferramentas. A ferramenta SQL deve usar
+a consulta parametrizada por CUSTOMER_ID desta seção, lendo demo.silver.customers_orders. A ferramenta
+RAG deve pesquisar pdf01 e citar a política de trocas. Configure o agente para usar a ferramenta
+adequada a cada pergunta e valide as conexões entre os componentes.
+</copy>
+```
 
 Arraste o componente Chat trigger e executor agent para dentro da tela. Alem disso arraste também as tools de sql e rag para dentro da tela; Monte as conexões entre os componentes e deixe-os da segunite forma
 
@@ -488,6 +740,16 @@ Clique em rag_1 (icone roxo) e configure da seguinte forma
 
 ![agent06](images/agent06.png)
 
+**Faça no Claude · Teste no Playground**
+
+```text
+<copy>
+Anexe o AI Compute selecionado a agent01 e teste no Playground. Pergunte quais são as formas de
+reembolso e qual o e-mail do cliente de demonstração com ID 749998. Confirme que a primeira resposta
+usa pdf01 e a segunda usa a ferramenta SQL parametrizada. No resumo, mascare o e-mail retornado.
+</copy>
+```
+
 Finalizado o setup, faça o attach do AI Compute e clique no icone playground na parte superior da tela
 
 ![agent07](images/agent07.png)
@@ -498,6 +760,16 @@ No canto inferior esquerdo digite as perguntas de teste do nosso agent:
 
 ![agent09](images/agent09.png)
 
+**Faça no Claude · Deploy e URLs**
+
+```text
+<copy>
+Verifique se agent01 passou nos testes com SQL e RAG. Mostre o workspace, o AI Compute e o escopo
+de acesso do deploy. Aguarde minha confirmação para publicar no ambiente do laboratório, mantendo
+o acesso autenticado. Depois informe o estado e onde encontrar as URLs em Details.
+</copy>
+```
+
 Agora clique no canto superior direito em deploy
 
 ![agent10](images/agent10.png)
@@ -505,6 +777,16 @@ Agora clique no canto superior direito em deploy
 Uma vez terminado o deploy clique em details e teremos as URLs de integação
 
 ![agent11](images/agent11.png)
+
+**Faça no Claude · Sessões, tokens e métricas**
+
+```text
+<copy>
+Confira as sessões de teste de agent01 e as métricas do AI Compute. Mostre o estado, a contagem de
+sessões, o consumo de tokens e as métricas disponíveis no período. Informe onde encontrar no
+Workbench qualquer indicador que a API ou o plugin não exponha.
+</copy>
+```
 
 Em sessions conseguimos ver as sessões ativas e uso de tokens
 
