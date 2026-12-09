@@ -1,68 +1,54 @@
 # OCI AI Data Platform
 
-## 🎯 **Objetivos**
+<div style="background:#e8f2ed;border-radius:8px;color:#213d34;padding:10px 14px;margin:1em 0">
+<strong>Instância AIDP</strong> → Infraestrutura → Bronze, Silver e Gold → Autonomous Database → Workflow → Agentes
+</div>
 
-Descobrir como utilizar de forma prática o serviço OCI AI Data Platform, criando um pipeline de ponta a ponta, importando e trabalhando com arquivos CSV, realizando transformações, criando a estrutura medalhão, criando agents e disponibilizando os resultados finais em um Autonomous Database. 
+Em cada etapa, escolha **Claude Code** ou **Console OCI**. Se já criou um recurso, informe o nome ao Claude para reutilizá-lo.
 
-O que você aprenderá:
-
-- Preparar a infraestrutura do OCI AI Data Platform.
-- Criar catálogo, volume, workspace e cluster Spark.
-- Carregar um dataset CSV para o AIDP.
-- Realizar verificações de qualidade e análise exploratória dos dados.
-- Criar as camadas da arquitetura medalhão com PySpark.
-- Replicar datasets já processados para o Autonomous Database.
-- Orquestrar notebooks sequencialmente por meio de Workflow.
-- Criar e configurar agents
-
-### _**Aproveite sua experiência na Oracle Cloud!**_
-
-## 📌 Introdução
-
-> **O laboratório implementa um pipeline de dados em camadas. O processamento é realizado no OCI AI Data Platform com notebooks e Spark. Neste workshop, trabalharemos um dataset CSV, processaremos os dados usando o AIDP e, por fim, disponibilizaremos os dados em um Autonomous Database na OCI e criaremos um agent simples.** 
-
-# **Parte 1 - Hands On AI Data Platform**
-
-Abra o Claude Code local na pasta do workshop ou envie ao Claude o link do Markdown. Use a mesma sessão para aproveitar os nomes já resolvidos. Se já concluiu o Laboratório 0, reutilize a conexão. Se estiver começando do zero, siga a instalação e a autenticação do Laboratório 0. Depois de criar a instância, informe ao Claude a região, o OCID e o workspace inicial. Complete o teste de conexão da etapa 8 quando o cluster da etapa 6 estiver disponível. [Markdown do Laboratório 1](https://github.com/Isanjos/aidp-training/blob/main/aidataplatform/aidataplatform.md)
-
-Em cada etapa, escolha **Faça no Claude** para executar pelo Claude Code ou siga os passos e prints do Console. Você pode alternar entre os caminhos. Se já criou um recurso pela tela, informe seu nome ao Claude para reutilizá-lo.
-
-Para provisionar pelo Claude, tenha o **OCI CLI** disponível. Na seção **Se você vai criar recursos pelo Claude** do Laboratório 0 estão as políticas IAM para criar o AIDP e o Autonomous Database, o caminho no Console para configurá-las e as permissões do Workbench. [Laboratório 0 — Configuração Claude](https://isanjos.github.io/aidp-training/?lab=configuracao-claude)
-
-Substitua cada `<SUBSTITUA AQUI>` pelo valor da linha, quando aparecer. Os prompts usam o ambiente do workshop. Use o perfil OCI local e forneça senhas e wallets apenas nos controles seguros do Console ou em uma credencial já configurada.
-
-## **1️⃣ Preparação da infraestrutura**
-
-Antes de iniciar o Hands On, prepare os recursos necessários:
+## 1️⃣ Crie a instância AIDP
 
 **Faça no Claude · Instância AIDP**
 
+Use o OCI CLI e um perfil com permissão para criar AIDP. Copie o prompt, preencha os quatro campos e envie. [Configuração e IAM no Laboratório 0](https://isanjos.github.io/aidp-training/?lab=configuracao-claude)
+
 ```text
 <copy>
-Provisione a instância Oracle AI Data Platform do Laboratório 1 pelo OCI CLI.
-Perfil OCI do Laboratório 0: <SUBSTITUA AQUI>
-Região OCI: <SUBSTITUA AQUI>
-OCID do compartimento OCI: <SUBSTITUA AQUI>
+Crie ou reutilize a instância Oracle AI Data Platform pelo OCI CLI.
+Perfil OCI: <SUBSTITUA AQUI>
+Região: <SUBSTITUA AQUI>
+OCID do compartimento: <SUBSTITUA AQUI>
 Nome da instância: <SUBSTITUA AQUI>
-Nome do workspace inicial: workspace01
-Procure a instância pelo nome nesse compartimento e reutilize se já existir. Se não existir,
-execute oci ai-data-platform ai-data-platform create com o perfil e a região acima,
-o nome informado, workspace inicial workspace01 e AI Features desabilitado por enquanto.
-Acompanhe a solicitação de trabalho até o fim e retorne o estado, o OCID e o workspace inicial.
-Se faltar permissão, informe a operação recusada para eu pedir acesso ao administrador.
+
+Se ainda não existir nesse compartimento, execute oci ai-data-platform ai-data-platform create
+com o workspace inicial workspace01 e AI Features desabilitado.
+Acompanhe a criação e devolva o estado, o OCID e o workspace inicial.
+Se o OCI recusar a operação, mostre a permissão faltante, quando identificável.
 </copy>
 ```
 
-1.  Crie **uma instância AI Data Platform**.
-![Link AIDP](images/link_aidp.png)
+**Faça pelo Console**
 
-Dê um nome à sua instância e use **workspace01** como workspace inicial. Confira as políticas do serviço conforme a configuração IAM do Laboratório 0. Você pode deixar **AI Features** para a etapa de agentes.
+**Analytics & AI → AI Data Platform → Create AI Data Platform instance**
 
-![Form01](images/form01.png)
+Escolha o compartimento, nomeie a instância e use **workspace01** como workspace inicial. Confira **Add Policies**, deixe **AI Features** para a etapa de agentes e clique em **Create**.
 
-![Form02](images/form02.png)
+<details markdown="1" style="margin:12px 0">
+<summary><strong>Ver 3 prints do Console OCI</strong></summary>
 
-> **⚠️ ATENÇÃO:** A criação da sua instância AIDP deve demorar cerca de uns 10 minutos para conclusão.
+![Menu Analytics & AI com a opção AI Data Platform Workbench](images/link_aidp.png)
+
+![Formulário com os campos de nome da instância e do workspace inicial](images/form01.png)
+
+![Opções de Lakehouse, Add Policies e botão Create](images/form02.png)
+
+</details>
+
+**Pronto para avançar** quando a instância estiver **Active**. Guarde a região, o OCID e o nome do workspace.
+
+## Complete a infraestrutura
+
+Use o mesmo perfil e compartimento. Mantenha senhas e wallets no Console ou em credenciais configuradas. Se estiver em outra pasta, envie ao Claude o [Markdown deste laboratório](https://github.com/Isanjos/aidp-training/blob/main/aidataplatform/aidataplatform.md).
 
 **Faça no Claude · Autonomous Database 26ai**
 
