@@ -24,7 +24,7 @@ Para execução por SQLcl, use uma [conexão Oracle salva](https://docs.oracle.c
 <details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
-**1. Crie ou reutilize o usuário AI**
+### 1. Crie ou reutilize o usuário AI
 
 ```text
 <copy>
@@ -36,7 +36,7 @@ e indique como verificar que ele consegue fazer login.
 </copy>
 ```
 
-**2. Confira as tabelas e aplique os grants**
+### 2. Confira as tabelas e aplique os grants
 
 ```text
 <copy>
@@ -52,10 +52,10 @@ e indique o bloco para eu rodar como ADMIN.
 
 </details>
 
-### Crie ou reutilize o usuário AI
+<details class="workshop-manual" markdown="1">
+<summary><strong>Caminho manual · Ver passos e prints</strong></summary>
 
-<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
-<summary><strong>Caminho manual · Ver passos</strong></summary>
+### 1. Crie ou reutilize o usuário AI
 
 1. Em **Console OCI → Autonomous AI Database**, abra o banco do workshop.
 2. Abra **Database Users → + Criar usuário**. Informe **AI** e uma senha própria, habilite **REST e acesso à Web** para a etapa de ORDS e clique em **Create**. Os papéis e grants vêm na próxima etapa. Se o usuário já existir no ambiente do workshop, use-o.
@@ -66,14 +66,9 @@ e indique o bloco para eu rodar como ADMIN.
 
 ![Formulário de criação do usuário AI e configuração dos papéis](images/adb_user.png)
 
-</details>
-
 **Pronto quando:** o usuário `AI` aparecer em **Database Users**.
 
-### Confira as tabelas e aplique os grants
-
-<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
-<summary><strong>Caminho manual · Ver passos</strong></summary>
+### 2. Confira as tabelas e aplique os grants
 
 1. Abra **Database Actions → SQL** como **ADMIN**. Selecione o serviço **Medium**. Em **Tables**, localize e abra `CUSTOMERS_ORDERS` e `CUSTOMER_CLASS_AGG_REVIEW`. Use **Ctrl + Enter** para consultas avulsas.
 2. Cole os grants no worksheet e execute com **F5**. O provedor OCI Generative AI dispensa ACL de rede para Select AI neste fluxo. [Configurar o Select AI](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/select-ai-manage-profiles.html)
@@ -104,9 +99,9 @@ GRANT ADMINISTER REDACTION POLICY TO AI;
 
 ![Detalhes da tabela e metadados no Database Actions](images/sql_dev_06.png)
 
-</details>
-
 **Pronto quando:** as duas tabelas estiverem no schema ADMIN e os grants de `AI` forem aplicados.
+
+</details>
 
 </details>
 
@@ -118,7 +113,7 @@ GRANT ADMINISTER REDACTION POLICY TO AI;
 <details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
-**1. Crie e teste a procedure de atualização**
+### 1. Crie e teste a procedure de atualização
 
 ```text
 <copy>
@@ -131,7 +126,7 @@ blocos para eu rodar em Database Actions → SQL como ADMIN.
 </copy>
 ```
 
-**2. Agende e acompanhe o job AI_REFRESH**
+### 2. Agende e acompanhe o job AI_REFRESH
 
 ```text
 <copy>
@@ -146,10 +141,10 @@ a próxima execução. Sem a conexão salva, guie os cliques em Database Actions
 
 </details>
 
-### Crie e teste a procedure de atualização
+<details class="workshop-manual" markdown="1">
+<summary><strong>Caminho manual · Ver passos e prints</strong></summary>
 
-<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
-<summary><strong>Caminho manual · Ver passos</strong></summary>
+### 1. Crie e teste a procedure de atualização
 
 Em **Database Actions → SQL**, como **ADMIN**, rode os dois blocos do laboratório com **F5**. O primeiro cria a procedure. O segundo atualiza as cópias no schema `AI`. A procedure mantém a estrutura e as políticas das tabelas existentes.
 
@@ -198,14 +193,9 @@ END;
 
 ![Worksheet com a execução da procedure de replicação](images/sql_dev_07.png)
 
-</details>
-
 **Pronto quando:** cada tabela de `AI` tiver a mesma contagem que a de `ADMIN`.
 
-### Agende e acompanhe o job AI_REFRESH
-
-<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
-<summary><strong>Caminho manual · Ver passos</strong></summary>
+### 2. Agende e acompanhe o job AI_REFRESH
 
 1. Como **ADMIN**, abra **Database Actions → Programação (Scheduler) → + Criar job**.
 2. Informe **AI_REFRESH**, selecione **SYS.MEDIUM** e cole o bloco abaixo como ação do job.
@@ -227,9 +217,9 @@ END;
 
 ![Histórico de execuções do job](images/scheduler_04.png)
 
-</details>
-
 **Pronto quando:** o histórico mostrar uma execução bem-sucedida e o job tiver a próxima execução configurada.
+
+</details>
 
 </details>
 
@@ -241,7 +231,7 @@ END;
 <details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
-**1. Crie o workspace APEX para o schema AI**
+### 1. Crie o workspace APEX para o schema AI
 
 ```text
 <copy>
@@ -252,7 +242,7 @@ Vou digitar as senhas nas telas do APEX. Se o workspace já existir, oriente com
 </copy>
 ```
 
-**2. Configure a credencial e o perfil OCI_GENAI**
+### 2. Configure a credencial e o perfil OCI_GENAI
 
 ```text
 <copy>
@@ -266,7 +256,7 @@ Mostre o estado do perfil sem consultar valores de credenciais.
 </copy>
 ```
 
-**3. Adicione comentários às tabelas do Select AI**
+### 3. Adicione comentários às tabelas do Select AI
 
 ```text
 <copy>
@@ -277,7 +267,7 @@ Sem uma conexão salva, guie os cliques SQL Workshop → SQL Scripts → Create 
 </copy>
 ```
 
-**4. Importe e teste o aplicativo Select AI**
+### 4. Importe e teste o aplicativo Select AI
 
 ```text
 <copy>
@@ -292,10 +282,10 @@ Mostre como conferir a agregação com SQL sem retornar dados pessoais.
 
 </details>
 
-### Crie o workspace APEX para o schema AI
+<details class="workshop-manual" markdown="1">
+<summary><strong>Caminho manual · Ver passos e prints</strong></summary>
 
-<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
-<summary><strong>Caminho manual · Ver passos</strong></summary>
+### 1. Crie o workspace APEX para o schema AI
 
 1. Em **Database Actions → APEX**, abra o **Administration Services** e entre como **ADMIN**.
 2. Clique em **Create Workspace → Existing Schema**, selecione **AI** e crie o workspace. Defina a conta administradora do workspace conforme o formulário.
@@ -311,14 +301,9 @@ Mostre como conferir a agregação com SQL sem retornar dados pessoais.
 
 ![SQL Workshop com a opção SQL Commands](images/apex04.png)
 
-</details>
-
 **Pronto quando:** o APEX mostrar o schema `AI` no SQL Workshop.
 
-### Configure a credencial e o perfil OCI_GENAI
-
-<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
-<summary><strong>Caminho manual · Ver passos</strong></summary>
+### 2. Configure a credencial e o perfil OCI_GENAI
 
 1. No OCI, abra **User settings → Tokens and keys → API keys → View configuration file** para obter o OCID de usuário, o OCID da tenancy e o fingerprint. Use a chave de API autorizada do laboratório. A chave privada fica no seu computador até você preencher a credencial no banco.
 2. Em **APEX → SQL Workshop → SQL Commands**, como **AI**, preencha os quatro campos do primeiro bloco, na ordem. Para a chave, use o conteúdo sem as linhas **BEGIN** e **END**. Execute o bloco PL/SQL. No SQL Commands, cole o bloco de `BEGIN` a `END;`.
@@ -363,14 +348,9 @@ END;
 
 ![Editor SQL Commands com os valores da credencial ocultos](images/apex05.png)
 
-</details>
-
 **Pronto quando:** a credencial `OBJ_STORE_CRED` e o perfil `OCI_GENAI` existirem no schema `AI`.
 
-### Adicione comentários às tabelas do Select AI
-
-<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
-<summary><strong>Caminho manual · Ver passos</strong></summary>
+### 3. Adicione comentários às tabelas do Select AI
 
 Em **APEX → SQL Workshop → SQL Scripts → Create**, crie **comentarios_tabela**, cole o script e clique em **Run**.
 
@@ -474,14 +454,9 @@ COMMENT ON COLUMN AI.CUSTOMERS_ORDERS.PREFERRED_CARD IS
 
 ![SQL Workshop com o acesso a SQL Scripts](images/apex07.png)
 
-</details>
-
 **Pronto quando:** os comentários aparecerem no dicionário de dados do schema `AI`.
 
-### Importe e teste o aplicativo Select AI
-
-<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
-<summary><strong>Caminho manual · Ver passos</strong></summary>
+### 4. Importe e teste o aplicativo Select AI
 
 1. Baixe o [arquivo selectai.zip do workshop](https://isanjos.github.io/aidp-training/autonomousdb/app_apex/selectai.zip). No APEX, abra **App Builder → Import**, envie o ZIP e avance por **Next → Import Application → Install Supporting Objects → Run Application**.
 2. Entre com a conta configurada no workspace. Selecione **OCI_GENAI** e feche o seletor. Pergunte **“Qual a quantidade de pedidos por delivery_type?”**. Você também pode agrupar por **customer_class** ou **warehouse_id**.
@@ -496,9 +471,9 @@ COMMENT ON COLUMN AI.CUSTOMERS_ORDERS.PREFERRED_CARD IS
 
 ![Exemplo de resposta agregada no aplicativo Select AI](images/apex11.png)
 
-</details>
-
 **Pronto quando:** o aplicativo responder com a quantidade de pedidos por tipo de entrega.
+
+</details>
 
 </details>
 
@@ -510,7 +485,7 @@ COMMENT ON COLUMN AI.CUSTOMERS_ORDERS.PREFERRED_CARD IS
 <details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
-**1. Aplique Data Redaction à coluna de e-mail**
+### 1. Aplique Data Redaction à coluna de e-mail
 
 ```text
 <copy>
@@ -522,7 +497,7 @@ estiver disponível, indique onde colar o PL/SQL no APEX com o schema AI.
 </copy>
 ```
 
-**2. Crie a rota REST autenticada**
+### 2. Crie a rota REST autenticada
 
 ```text
 <copy>
@@ -536,7 +511,7 @@ Retorne a URL da rota e o privilégio aplicado.
 </copy>
 ```
 
-**3. Teste o acesso e confira o mascaramento**
+### 3. Teste o acesso e confira o mascaramento
 
 ```text
 <copy>
@@ -550,10 +525,10 @@ guie o teste sem pedir token no chat. Se o e-mail original aparecer, não mostre
 
 </details>
 
-### Aplique Data Redaction à coluna de e-mail
+<details class="workshop-manual" markdown="1">
+<summary><strong>Caminho manual · Ver passos e prints</strong></summary>
 
-<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
-<summary><strong>Caminho manual · Ver passos</strong></summary>
+### 1. Aplique Data Redaction à coluna de e-mail
 
 Em **APEX → SQL Workshop → SQL Commands**, com o schema **AI**, execute o bloco PL/SQL abaixo. Cole de `BEGIN` a `END;` se estiver no SQL Commands. A condição usa o módulo da rota **/v1/consulta**.
 
@@ -582,14 +557,9 @@ FROM AI.CUSTOMERS_ORDERS;
 
 ![Painel de resultados do SQL Commands com os valores ocultos](images/apex13.png)
 
-</details>
-
 **Pronto quando:** a política estiver configurada e a consulta SQL de contagem funcionar.
 
-### Crie a rota REST autenticada
-
-<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
-<summary><strong>Caminho manual · Ver passos</strong></summary>
+### 2. Crie a rota REST autenticada
 
 1. Em **APEX → SQL Workshop → RESTful Services**, registre o schema **AI** se necessário. Em **Modules → Create Module**, informe **api**, o base path **/v1/** e mantenha o módulo sem publicar enquanto configura o acesso.
 2. Abra **Create Template**, informe **consulta** e crie um handler **GET**, usando a consulta abaixo como fonte **Collection Query**.
@@ -607,23 +577,18 @@ select cust_first_name, cust_last_name, cust_email from customers_orders
 
 ![Configuração do handler e da fonte SQL](images/apex17.png)
 
-</details>
-
 **Pronto quando:** a rota GET estiver disponível aos participantes autorizados.
 
-### Teste o acesso e confira o mascaramento
-
-<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
-<summary><strong>Caminho manual · Ver passos</strong></summary>
+### 3. Teste o acesso e confira o mascaramento
 
 1. Com um cliente REST autenticado e autorizado, faça **GET** na URL copiada em **RESTful Services**. Confira que a resposta de sucesso traz registros sem o valor original de `CUST_EMAIL`.
 2. Faça o mesmo GET sem credenciais. Confira que a rota retorna **401 ou 403**. Se o e-mail original aparecer ou a chamada anônima for aceita, mantenha o módulo sem publicar e revise a configuração com o responsável pelo workshop.
 
 ![Exemplo do JSON retornado sem o valor original do e-mail](images/apex18.png)
 
-</details>
-
 **Pronto quando:** o GET autenticado retornar e-mail mascarado e a chamada anônima for recusada.
+
+</details>
 
 </details>
 

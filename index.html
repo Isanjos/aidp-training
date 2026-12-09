@@ -31,6 +31,12 @@
     <link rel="stylesheet" href="https://oracle-livelabs.github.io/common/redwood-hol/css/style.min.css" />
     <link rel="shortcut icon" href="https://oracle-livelabs.github.io/common/redwood-hol/img/favicon.ico" />
     <style>
+        #module-content:has(.workshop-step) h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
         #module-content .workshop-step {
             display: block !important;
             margin: .5em 0 1.25em;
@@ -50,16 +56,29 @@
         }
 
         #module-content .workshop-claude {
-            border-inline-start: 2px solid #d6dfeb;
+            --path-background: #f2f5fa;
+            --path-border: #d6dfeb;
+            --path-text: #263b57;
+        }
+
+        #module-content .workshop-manual {
+            --path-background: #f8f4ee;
+            --path-border: #e2d8c9;
+            --path-text: #503d2e;
+        }
+
+        #module-content :is(.workshop-claude, .workshop-manual) {
+            border-inline-start: 2px solid var(--path-border);
             margin: .75em 0 1.25em;
             padding-inline-start: .875em;
         }
 
-        #module-content .workshop-claude > summary {
-            background: #f2f5fa;
-            border: 1px solid #d6dfeb;
+        #module-content :is(.workshop-claude, .workshop-manual) > summary {
+            background: var(--path-background);
+            border: 1px solid var(--path-border);
             border-radius: 6px;
-            color: #263b57;
+            box-sizing: border-box;
+            color: var(--path-text);
             cursor: pointer;
             font-size: .9em;
             max-width: 100%;
@@ -67,8 +86,18 @@
             width: fit-content;
         }
 
-        #module-content .workshop-claude[open] > summary {
+        #module-content :is(.workshop-claude, .workshop-manual)[open] > summary {
             margin-bottom: .75em;
+        }
+
+        #module-content :is(.workshop-claude, .workshop-manual) h3 {
+            border-bottom: 1px solid var(--path-border);
+            color: var(--path-text);
+            font-size: 1.1em;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-block: 1.25em .65em;
+            padding-block-end: .35em;
         }
 
         #module-content .workshop-meta {

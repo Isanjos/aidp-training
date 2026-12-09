@@ -73,7 +73,7 @@ allow group <SUBSTITUA AQUI> to read secret-bundles in compartment id <SUBSTITUA
 <details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Copiar prompt</strong></summary>
 
-**1. Crie a instância**
+#### 1. Crie a instância
 
 **Faça no Claude Code.** Instale o **OCI CLI**, clique em **Copy** e preencha os quatro campos. Use o OCID de **A1**, o nome do seu perfil OCI, o código da região e um nome para a instância. [Instalar OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm)
 
@@ -94,7 +94,7 @@ Se o OCI recusar a operação, informe a etapa e o erro retornado.
 
 </details>
 
-<details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-manual" markdown="1">
 <summary><strong>Caminho manual · Criar a instância no Console OCI</strong></summary>
 
 1. No Console, abra **Analytics & AI → AI Data Platform → Create AI Data Platform instance**.
@@ -182,7 +182,7 @@ Para reabrir a prévia, clique em **API keys → ⋯ → View configuration file
 <details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
-**1. Instale o Ask AIDP**
+### 1. Instale o Ask AIDP
 
 **Faça no Claude Code.** Clique em **Copy** e cole o prompt. Se o plugin já estiver instalado, vá para o teste.
 
@@ -196,7 +196,7 @@ https://github.com/oracle/aidataplatform-sdk/releases
 </copy>
 ```
 
-**2. Teste a conexão**
+### 2. Teste a conexão
 
 Separe os **quatro dados do ambiente** e o **nome do seu perfil OCI**. Se precisar localizar algum dado, [veja os prints](#ParatodosOndecopiarosIDs).
 
