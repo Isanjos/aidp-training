@@ -92,3 +92,32 @@ Para reabrir a configuração no OCI, volte a **API keys** e clique em **⋯ →
 </div>
 
 Um cluster `STOPPED` ainda pode ser consultado. Para rodar notebooks depois, ele precisa estar `ACTIVE`.
+
+### Se você vai criar recursos pelo Claude
+
+O teste acima verifica **leitura** no workspace e no cluster. Para provisionar pelo Claude, instale o **OCI CLI** e use a mesma chave de API com um usuário autorizado a criar os recursos no compartimento do workshop. A política IAM vale para o mesmo usuário no Console e no CLI. [Instalar OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm)
+
+**Configuração pelo administrador OCI**
+
+1. Em **Identity & Security → Domains → seu domínio → Groups**, crie ou abra um grupo dedicado ao laboratório, como `AIDP-Lab-Provisioners`. Adicione o usuário que criou a chave de API deste laboratório.
+2. Em **Identity & Security → Compartments**, abra o compartimento do workshop e copie o **OCID**.
+3. Em **Identity & Security → Policies → Create Policy**, escolha o compartimento do workshop e abra **Show manual editor**. Cole as linhas abaixo, troque os campos `<SUBSTITUA AQUI>` e salve. Use `Domínio/Grupo` para um grupo de domínio personalizado.
+
+```text
+<copy>
+allow group <SUBSTITUA AQUI> to manage ai-data-platforms in compartment id <SUBSTITUA AQUI>
+allow group <SUBSTITUA AQUI> to manage autonomous-databases in compartment id <SUBSTITUA AQUI>
+</copy>
+```
+
+Use o mesmo grupo e OCID nas duas linhas. A primeira permite criar e administrar instâncias **AIDP**. A segunda permite criar e administrar o **Autonomous Database**. Como `manage` também autoriza alterações e exclusão, aplique essas linhas apenas no compartimento do workshop e ao grupo que vai provisionar. Se a criação do AIDP apontar políticas do serviço pendentes, o administrador deve revisar as políticas sugeridas na seção **Add Policies** do Console. [Criar política no Console](https://docs.oracle.com/en-us/iaas/Content/Identity/policymgmt/managingpolicies_topic-To_create_a_policy.htm) · [IAM do AIDP](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/iam-policies-oracle-ai-data-platform.html) · [IAM do Autonomous Database](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-database-iam-policies.html)
+
+Se for provisionar o banco com um segredo do OCI Vault, conceda a leitura **daquele segredo** ao mesmo grupo, no compartimento onde ele está. Preencha, na ordem, o nome do grupo, o OCID do compartimento do segredo e o OCID do segredo. [Permissões do OCI Vault](https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/keypolicyreference.htm)
+
+```text
+<copy>
+allow group <SUBSTITUA AQUI> to read secret-bundles in compartment id <SUBSTITUA AQUI> where target.secret.id = '<SUBSTITUA AQUI>'
+</copy>
+```
+
+**Dentro do Workbench**, o criador da instância recebe `AI_DATA_PLATFORM_ADMIN`. Em uma instância compartilhada, peça ao administrador `CREATE_WORKSPACE` para criar workspaces, `PRIVILEGED_USER` em **Workspaces → ⋯ → Permissions** para criar compute no workspace e `CREATE_CATALOG` no **Master Catalog** para criar os catálogos Standard e externo. [Modelo de permissões do Workbench](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/permissions-model.html)

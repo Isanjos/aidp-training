@@ -25,6 +25,10 @@ O que você aprenderá:
 
 Abra o Claude Code local na pasta do workshop ou envie ao Claude o link do Markdown. Use a mesma sessão para aproveitar os nomes já resolvidos. Se já concluiu o Laboratório 0, reutilize a conexão. Se estiver começando do zero, siga a instalação e a autenticação do Laboratório 0. Depois de criar a instância, informe ao Claude a região, o OCID e o workspace inicial. Complete o teste de conexão da etapa 8 quando o cluster da etapa 6 estiver disponível. [Markdown do Laboratório 1](https://github.com/Isanjos/aidp-training/blob/main/aidataplatform/aidataplatform.md)
 
+Em cada etapa, escolha **Faça no Claude** para executar pelo Claude Code ou siga os passos e prints do Console. Você pode alternar entre os caminhos. Se já criou um recurso pela tela, informe seu nome ao Claude para reutilizá-lo.
+
+Para provisionar pelo Claude, tenha o **OCI CLI** disponível. Na seção **Se você vai criar recursos pelo Claude** do Laboratório 0 estão as políticas IAM para criar o AIDP e o Autonomous Database, o caminho no Console para configurá-las e as permissões do Workbench. [Laboratório 0 — Configuração Claude](https://isanjos.github.io/aidp-training/?lab=configuracao-claude)
+
 Substitua cada `<SUBSTITUA AQUI>` pelo valor da linha, quando aparecer. Os prompts usam o ambiente do workshop. Use o perfil OCI local e forneça senhas e wallets apenas nos controles seguros do Console ou em uma credencial já configurada.
 
 ## **1️⃣ Preparação da infraestrutura**
@@ -35,22 +39,24 @@ Antes de iniciar o Hands On, prepare os recursos necessários:
 
 ```text
 <copy>
-Prepare uma instância Oracle AI Data Platform para o Laboratório 1.
+Provisione a instância Oracle AI Data Platform do Laboratório 1 pelo OCI CLI.
+Perfil OCI do Laboratório 0: <SUBSTITUA AQUI>
 Região OCI: <SUBSTITUA AQUI>
-Compartimento OCI: <SUBSTITUA AQUI>
+OCID do compartimento OCI: <SUBSTITUA AQUI>
 Nome da instância: <SUBSTITUA AQUI>
 Nome do workspace inicial: workspace01
-Use o perfil OCI local e verifique se já existe uma instância nesse compartimento.
-Se precisar criar, mostre a configuração e aguarde minha confirmação antes de provisionar
-ou alterar políticas IAM. Se o OCI CLI não oferecer essa operação, indique o caminho no Console.
-Ao concluir, mostre o estado, a região e o OCID da instância.
+Procure a instância pelo nome nesse compartimento e reutilize se já existir. Se não existir,
+execute oci ai-data-platform ai-data-platform create com o perfil e a região acima,
+o nome informado, workspace inicial workspace01 e AI Features desabilitado por enquanto.
+Acompanhe a solicitação de trabalho até o fim e retorne o estado, o OCID e o workspace inicial.
+Se faltar permissão, informe a operação recusada para eu pedir acesso ao administrador.
 </copy>
 ```
 
 1.  Crie **uma instância AI Data Platform**.
 ![Link AIDP](images/link_aidp.png)
 
-Dê um nome à sua instância e ao seu workspace e escolha as políticas padrão. Não há necessidade de preencher a seção que contém o Autonomous AI Lakehouse.
+Dê um nome à sua instância e use **workspace01** como workspace inicial. Confira as políticas do serviço conforme a configuração IAM do Laboratório 0. Você pode deixar **AI Features** para a etapa de agentes.
 
 ![Form01](images/form01.png)
 
@@ -62,10 +68,15 @@ Dê um nome à sua instância e ao seu workspace e escolha as políticas padrão
 
 ```text
 <copy>
-Verifique se há um Autonomous Database 26ai compatível com este laboratório.
-Se for necessário criar, mostre a configuração conforme o Laboratório 1 e aguarde minha
-confirmação. Oriente o preenchimento da senha no Console ou o uso de um segredo OCI Vault já
-configurado. Confirme a versão, a conectividade e o estado do banco antes da integração com o AIDP.
+Provisione o Autonomous AI Database Serverless 26ai do laboratório pelo OCI CLI.
+Use o mesmo perfil, região e compartimento da instância AIDP.
+Nome do banco: <SUBSTITUA AQUI>
+Modalidade aprovada (Always Free ou paga com ECPU e armazenamento definidos): <SUBSTITUA AQUI>
+OCID do segredo OCI Vault existente com a senha ADMIN: <SUBSTITUA AQUI>
+Procure o banco pelo nome e reutilize se for compatível. Se precisar criar, execute
+oci db autonomous-database create, com workload Lakehouse (LH), versão 26ai e --secret-id.
+Respeite a modalidade indicada. Se ela não estiver disponível, explique a opção do Console.
+Acompanhe até AVAILABLE e retorne o nome, a versão, o estado e o OCID do banco.
 </copy>
 ```
 
@@ -134,9 +145,10 @@ Confirme o resultado e informe o ID do workspace para as próximas etapas.
 
 ```text
 <copy>
-No workspace workspace01, verifique se o cluster Spark spark01 já existe.
-Se for preciso criar ou iniciar o cluster, mostre a configuração e aguarde minha confirmação.
-Depois, confirme o ID e se ele está ACTIVE para executar os notebooks.
+No workspace workspace01, provisione o cluster Spark spark01 pelo AIDP.
+Configuração de compute aprovada pelo instrutor: <SUBSTITUA AQUI>
+Reutilize o cluster se já existir. Se estiver parado, inicie-o com a configuração aprovada e
+aguarde ficar ACTIVE. Informe o ID e o estado para as próximas etapas.
 </copy>
 ```
 
@@ -700,8 +712,9 @@ Dê o nome de agent01 e clique em criar
 
 ```text
 <copy>
-Localize um AI Compute compatível para agent01. Se precisar criar ou iniciar um, mostre o destino e a
-configuração e aguarde minha confirmação. Confirme o estado e use esse compute para o teste do agente.
+Provisione ou reutilize um AI Compute compatível com agent01 no workspace do laboratório.
+Configuração de AI Compute aprovada pelo instrutor: <SUBSTITUA AQUI>
+Se precisar iniciar o compute aprovado, acompanhe até ficar ACTIVE. Informe o ID e o estado.
 </copy>
 ```
 
