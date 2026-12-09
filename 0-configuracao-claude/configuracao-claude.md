@@ -21,7 +21,7 @@
 
 ![Compartimentos do OCI. A seta aponta para o botão Copy ao lado do OCID ocultado.](images/iam-copiar-ocid.jpg)
 
-**Administrador OCI:** em **Identity & Security → Domains → seu domínio → Groups**, coloque a pessoa que vai criar a instância no grupo de provisionamento, por exemplo `AIDP-Lab-Provisioners`. Em seguida:
+**Administrador OCI:** em **Identity & Security → Domains → seu domínio → Groups**, confirme que o criador e a turma estão no mesmo grupo OCI do workshop. Se a política desse grupo já inclui `manage ai-data-platforms` no compartimento do workshop, siga para A2. Para configurar a política pela primeira vez:
 
 1. Abra **Identity & Security → Policies**. Selecione o compartimento do workshop e clique em **Create Policy**.
 
@@ -42,7 +42,7 @@ allow group <SUBSTITUA AQUI> to manage autonomous-databases in compartment id <S
 </copy>
 ```
 
-A primeira linha libera a criação do **AIDP**. Use a segunda se for criar o **Autonomous Database** no Laboratório 1. Restrinja essas permissões ao compartimento do workshop. Antes de criar sua primeira instância, peça ao administrador para conferir as regras do serviço em **Create AI Data Platform → Add Policies → Advanced**. [Criar política no Console](https://docs.oracle.com/en-us/iaas/Content/Identity/policymgmt/managingpolicies_topic-To_create_a_policy.htm) · [Políticas do AIDP](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/iam-policies-oracle-ai-data-platform.html) · [Políticas do Autonomous Database](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-database-iam-policies.html)
+A primeira linha permite que todos os membros do grupo criem, alterem e excluam instâncias **AIDP** no compartimento. Use a segunda se for criar o **Autonomous Database** no Laboratório 1. Restrinja essas permissões ao compartimento do workshop. Antes de criar sua primeira instância, peça ao administrador para conferir as regras do serviço em **Create AI Data Platform → Add Policies → Advanced**. [Criar política no Console](https://docs.oracle.com/en-us/iaas/Content/Identity/policymgmt/managingpolicies_topic-To_create_a_policy.htm) · [Políticas do AIDP](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/iam-policies-oracle-ai-data-platform.html) · [Políticas do Autonomous Database](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-database-iam-policies.html)
 
 **Vault, se for usar no Laboratório 1.** Para permitir que a criação do banco use um segredo existente, o administrador preenche o **grupo**, o **OCID do compartimento do segredo** e o **OCID do segredo**. [Permissões do OCI Vault](https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/keypolicyreference.htm)
 
@@ -83,20 +83,12 @@ Se o OCI recusar a operação, informe a etapa e o erro retornado.
 ### A3. Prepare o ambiente para a turma e conecte seu Claude
 
 1. Se precisar criar o cluster pelo Claude, [instale o Ask AIDP](#ParatodosConecteoClaudeaoAIDP) primeiro. Crie ou reutilize o workspace e o cluster Spark do [Laboratório 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform).
-2. Peça ao **administrador OCI** para incluir a turma em um grupo separado, por exemplo `AIDP-Lab-Users`. Em **Policies → Create Policy**, use o mesmo compartimento dos prints e aplique a regra abaixo ao grupo da turma. Confira que os participantes também conseguem listar os compartimentos e buckets necessários ao Workbench. [IAM do AIDP](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/iam-policies-oracle-ai-data-platform.html) · [Permissões do Workbench](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/permissions-model.html)
-
-```text
-<copy>
-allow group <SUBSTITUA AQUI> to use ai-data-platforms in compartment id <SUBSTITUA AQUI>
-</copy>
-```
-
-3. No **Workbench**, abra **Workspaces → ⋯ → Permissions → New Permission** e dê à turma `USER` no workspace do workshop. Abra **Compute → cluster → Permissions → New Permission** e dê `Read` para consultar e anexar notebooks ao cluster. Se a turma precisar iniciar ou parar o cluster, use `Use`. [Permissões do Workbench](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/permissions-model.html)
-4. [Copie a região e os três IDs](#ParatodosOndecopiarosIDs) e passe esses quatro dados à turma. Com seu próprio perfil OCI, [conecte seu Claude e teste o acesso](#ParatodosConecteoClaudeaoAIDP) também.
+2. Se faltar acesso no **Workbench**, abra **Workspaces → ⋯ → Permissions → New Permission** e dê à turma `USER` no workspace do workshop. Abra **Compute → cluster → Permissions → New Permission** e dê `Read` para consultar e anexar notebooks ao cluster. Se a turma precisar iniciar ou parar o cluster, use `Use`. [Permissões do Workbench](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/permissions-model.html)
+3. [Copie a região e os três IDs](#ParatodosOndecopiarosIDs) e passe esses quatro dados à turma. Com seu próprio perfil OCI, [conecte seu Claude e teste o acesso](#ParatodosConecteoClaudeaoAIDP) também.
 
 ## B. Vou usar o AIDP já criado
 
-1. Passe seu **usuário OCI** à pessoa responsável. Peça acesso à **instância**, ao **workspace** e ao **cluster Spark** do workshop. Peça também a **região**, o **OCID da instância**, o **ID do workspace** e o **ID do cluster**. Se já tem acesso e quer localizar os IDs, [veja os prints](#ParatodosOndecopiarosIDs).
+1. Confirme com a pessoa responsável que seu **usuário OCI** está no mesmo grupo do criador. Peça a **região**, o **OCID da instância**, o **ID do workspace** e o **ID do cluster**. Se o workspace ou o cluster não aparecer, peça a liberação no **Workbench**. Se já tem acesso e quer localizar os IDs, [veja os prints](#ParatodosOndecopiarosIDs).
 2. [Configure seu perfil OCI](#ParatodosPrepareseuperfilOCI) com sua própria conta.
 3. [Conecte seu Claude e teste o acesso](#ParatodosConecteoClaudeaoAIDP) com os dados recebidos.
 
