@@ -54,7 +54,9 @@ allow group <SUBSTITUA AQUI> to read secret-bundles in compartment id <SUBSTITUA
 
 ### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A2</span> Prepare seu perfil e crie a instância
 
-Primeiro [configure seu perfil OCI](#ParatodosPrepareseuperfilOCI). Depois volte aqui para criar a instância.
+<div style="background:#e8f2ed;border-left:4px solid #254e40;border-radius:6px;color:#213d34;padding:12px 14px;margin:1em 0">
+  <strong>Primeiro, <a href="#ParatodosPrepareseuperfilOCI">configure seu perfil OCI</a>. Depois volte aqui para criar a instância.</strong>
+</div>
 
 Abra o **Claude Code local** com sua conta conectada. Tenha o **OCI CLI** instalado. Clique em **Copy**, troque os quatro campos `<SUBSTITUA AQUI>` e envie o prompt. [Instalar OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm)
 
