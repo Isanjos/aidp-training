@@ -15,7 +15,7 @@
 
 ## A. Vou criar e usar o AIDP
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-step" markdown="1">
 <summary><strong>Ver etapas A1 a A3</strong></summary>
 
 ### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A1</span> Copie o OCID e confirme o IAM
@@ -133,11 +133,19 @@ O `manage ai-data-platforms` vale para a instância no OCI. O Workbench controla
 
 ## B. Vou usar o AIDP já criado
 
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos para participar</strong></summary>
+
 1. **Receba os dados.** Confirme com o responsável que sua conta OCI está no grupo do workshop. Peça **região**, **OCID da instância**, **ID do workspace** e **ID do cluster**.
 2. **[Prepare seu perfil OCI](#ParatodosPrepareseuperfilOCI)** com sua própria conta.
 3. **[Conecte o Claude Code e rode o teste](#ParatodosConecteoClaudeaoAIDP)** com os dados recebidos.
 
+</details>
+
 ## Para todos · Prepare seu perfil OCI
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver configuração do perfil OCI</strong></summary>
 
 **Já tem um perfil com chave de API?** Abra `~/.oci/config` (Windows: `%USERPROFILE%\.oci\config`) e anote o nome entre colchetes. Exemplo: `[DEFAULT]` → `DEFAULT`.
 
@@ -164,7 +172,12 @@ Para reabrir a prévia, clique em **API keys → ⋯ → View configuration file
 
 **Seu próximo passo:** [volte ao caminho A](#AVoucriareusaroAIDP) para criar a instância ou [conecte o Claude Code](#ParatodosConecteoClaudeaoAIDP) se já recebeu os dados.
 
+</details>
+
 ## Para todos · Conecte o Claude ao AIDP
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver instalação e teste de conexão</strong></summary>
 
 <details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
@@ -222,7 +235,12 @@ O cluster `STOPPED` pode aparecer no teste. Para rodar notebooks, ele precisa es
 
 </details>
 
+</details>
+
 ## Para todos · Onde copiar os IDs
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver onde copiar cada ID</strong></summary>
 
 ### OCID e região da instância AIDP
 
@@ -241,3 +259,5 @@ Abra a instância e siga **Workbench → Workspaces → ⋯ → Copy Id** na lin
 No mesmo workspace, siga **Compute → Clusters → ⋯ → Copy Id** na linha do cluster Spark.
 
 ![Workbench. Seta 1 aponta para o menu de três pontos do cluster Spark. Seta 2 aponta para Copy Id.](images/copiar-cluster.jpg)
+
+</details>

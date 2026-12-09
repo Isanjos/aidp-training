@@ -16,6 +16,9 @@
 
 ## 1. Prepare o workspace e o cluster
 
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos da etapa</strong></summary>
+
 Se o responsável já preparou o ambiente, reutilize `workspace01` e `spark01`.
 
 <details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
@@ -91,7 +94,12 @@ Abra **Workspaces → workspace01 → Compute → Clusters** e confira o estado 
 
 **Pronto quando:** você abrir o workspace e conseguir ver o cluster ativo.
 
+</details>
+
 ## 2. Prepare o banco, os catálogos e o volume
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos da etapa</strong></summary>
 
 Use o compartimento do workshop. Reutilize os recursos compatíveis já preparados.
 
@@ -210,7 +218,12 @@ No **Workbench → Master Catalog → Create Catalog**, use o tipo **Standard**,
 
 **Pronto quando:** `adb01` aparecer no Master Catalog e a conexão retornar resultado.
 
+</details>
+
 ## 3. Carregue a camada Bronze
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos da etapa</strong></summary>
 
 <details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
@@ -388,7 +401,12 @@ ORDER BY cnt DESC
 
 **Pronto quando:** você tiver o esquema, as contagens, os nulos, as estatísticas e a checagem de duplicidades.
 
+</details>
+
 ## 4. Transforme os dados na Silver
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos da etapa</strong></summary>
 
 <details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
@@ -511,7 +529,12 @@ df_analyze.describe().show(truncate=False)
 
 **Pronto quando:** a saída mostrar contagem, nulos, duplicidades por `ORDER_ID` e clientes distintos.
 
+</details>
+
 ## 5. Calcule os indicadores na Gold
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos da etapa</strong></summary>
 
 <details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
 <summary><strong>Faça no Claude · Copiar prompt</strong></summary>
@@ -587,7 +610,12 @@ spark.table("demo.gold.customer_class_agg_review").show(truncate=False)
 
 **Pronto quando:** `demo.gold.customer_class_agg_review` mostrar pedidos, vendas e ticket médio por classe.
 
+</details>
+
 ## 6. Grave e valide os dados no Autonomous Database
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos da etapa</strong></summary>
 
 <details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
@@ -686,7 +714,12 @@ alh_df_gold.show()
 
 **Pronto quando:** a consulta do cliente `749998` e a da classe `PRIME` apresentarem seus resultados.
 
+</details>
+
 ## 7. Orquestre os notebooks
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos da etapa</strong></summary>
 
 <details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
@@ -771,7 +804,12 @@ Depois de uma reexecução bem-sucedida, abra **job01 → Details → Schedule �
 
 **Pronto quando:** a próxima execução prevista coincidir com o horário esperado.
 
+</details>
+
 ## 8. Crie e teste o agente
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos da etapa</strong></summary>
 
 O agente vai consultar os pedidos e a política de trocas.
 
@@ -992,18 +1030,35 @@ Em **agent01 → Sessions**, confira as sessões de teste e o consumo de tokens.
 
 **Pronto quando:** você localizar as sessões de teste e os indicadores do período.
 
+</details>
+
 ## Laboratório finalizado
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver conclusão</strong></summary>
 
 Confira as três camadas de dados, a execução do workflow e as respostas do agente no Playground.
 
+</details>
+
 ## 👥 Agradecimentos
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver autores</strong></summary>
 
 - **Autores** - Caio Oliveira
 - **Autores Contribuintes** - Isabelle Anjos
 - **Última atualização** - Agosto de 2026
 
+</details>
+
 ## 🛡️ Declaração de Porto Seguro (Safe Harbor)
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver declaração</strong></summary>
 
 O tutorial apresentado tem como objetivo traçar a orientação dos nossos produtos em geral. É destinado somente a fins informativos e não pode ser incorporado a um contrato. Ele não representa um compromisso de entrega de qualquer tipo de material, código ou funcionalidade e não deve ser considerado em decisões de compra. O desenvolvimento, a liberação, a data de disponibilidade e a precificação de quaisquer funcionalidades ou recursos descritos para produtos da Oracle estão sujeitos a mudanças e são de critério exclusivo da Oracle Corporation.
 
-Esta é a tradução de uma apresentação em inglês preparada para a sede da Oracle nos Estados Unidos. A tradução é realizada como cortesia e não está isenta de erros. Os recursos e funcionalidades podem não estar disponíveis em todos os países e idiomas. Caso tenha dúvidas, entre em contato com o representante de vendas da Oracle. 
+Esta é a tradução de uma apresentação em inglês preparada para a sede da Oracle nos Estados Unidos. A tradução é realizada como cortesia e não está isenta de erros. Os recursos e funcionalidades podem não estar disponíveis em todos os países e idiomas. Caso tenha dúvidas, entre em contato com o representante de vendas da Oracle.
+
+</details>

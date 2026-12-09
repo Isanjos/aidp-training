@@ -21,6 +21,29 @@
 
     <link rel="stylesheet" href="https://oracle-livelabs.github.io/common/redwood-hol/css/style.min.css" />
     <link rel="shortcut icon" href="https://oracle-livelabs.github.io/common/redwood-hol/img/favicon.ico" />
+    <style>
+        #module-content .workshop-step {
+            display: block !important;
+            margin: .5em 0 1.25em;
+        }
+
+        #module-content .workshop-step > summary {
+            background: #e8f2ed;
+            border: 1px solid #cbded4;
+            border-radius: 8px;
+            color: #213d34;
+            cursor: pointer;
+            padding: 10px 14px;
+        }
+
+        #module-content .workshop-step[open] > summary {
+            margin-bottom: 1em;
+        }
+
+        #btn_toggle[hidden] {
+            display: none !important;
+        }
+    </style>
 </head>
 
 <body>
@@ -64,6 +87,58 @@
         </div>
       </div>
     </footer>
+    <script>
+        const workshopContent = document.getElementById('module-content');
+        const workshopSteps = new Map();
+
+        function openWorkshopStep(anchor) {
+            const step = workshopSteps.get(anchor);
+            if (step) step.open = true;
+        }
+
+        // LiveLabs adds its accordion controls after the Markdown has rendered.
+        function useWorkshopStepPanels() {
+            const toggle = workshopContent.querySelector('#btn_toggle');
+            if (!toggle || toggle.hidden) return;
+
+            workshopSteps.clear();
+            const steps = workshopContent.querySelectorAll('.workshop-step');
+            if (!steps.length) return;
+
+            toggle.hidden = true;
+            for (const step of steps) {
+                let heading = step.previousElementSibling;
+                while (heading && heading.tagName !== 'H2') {
+                    heading = heading.previousElementSibling;
+                }
+                if (!heading) continue;
+
+                window.jQuery(heading).off('click keydown');
+                heading.classList.remove('plus', 'minus');
+                heading.removeAttribute('tabindex');
+
+                // Keep LiveLabs' sidebar and existing deep links tied to this step.
+                const previous = heading.previousElementSibling;
+                const anchor = previous === toggle ? toggle.previousElementSibling : previous;
+                if (anchor?.dataset.unique) workshopSteps.set(anchor.dataset.unique, step);
+            }
+            openWorkshopStep(location.hash.slice(1));
+        }
+
+        new MutationObserver(useWorkshopStepPanels).observe(workshopContent, {
+            childList: true,
+            subtree: true
+        });
+
+        window.addEventListener('hashchange', () => openWorkshopStep(location.hash.slice(1)));
+        document.addEventListener('click', event => {
+            const shortcut = event.target.closest('a[href^="#"], #leftNav li[data-unique]');
+            if (shortcut) {
+                const href = shortcut.getAttribute('href');
+                openWorkshopStep(href ? href.slice(1) : shortcut.dataset.unique);
+            }
+        });
+    </script>
 </body>
 
 </html>

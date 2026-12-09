@@ -18,6 +18,9 @@ Para execução por SQLcl, use uma [conexão Oracle salva](https://docs.oracle.c
 
 ## 1. Prepare o schema AI
 
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos da etapa</strong></summary>
+
 <details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
@@ -105,7 +108,12 @@ GRANT ADMINISTER REDACTION POLICY TO AI;
 
 **Pronto quando:** as duas tabelas estiverem no schema ADMIN e os grants de `AI` forem aplicados.
 
+</details>
+
 ## 2. Replique os dados
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos da etapa</strong></summary>
 
 <details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
@@ -223,7 +231,12 @@ END;
 
 **Pronto quando:** o histórico mostrar uma execução bem-sucedida e o job tiver a próxima execução configurada.
 
+</details>
+
 ## 3. Configure o Select AI
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos da etapa</strong></summary>
 
 <details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
@@ -487,7 +500,12 @@ COMMENT ON COLUMN AI.CUSTOMERS_ORDERS.PREFERRED_CARD IS
 
 **Pronto quando:** o aplicativo responder com a quantidade de pedidos por tipo de entrega.
 
+</details>
+
 ## 4. Proteja e teste o ORDS
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver passos da etapa</strong></summary>
 
 <details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
@@ -607,18 +625,35 @@ select cust_first_name, cust_last_name, cust_email from customers_orders
 
 **Pronto quando:** o GET autenticado retornar e-mail mascarado e a chamada anônima for recusada.
 
+</details>
+
 ## Laboratório finalizado
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver conclusão</strong></summary>
 
 Confira o job de atualização, uma resposta do Select AI e a rota ORDS autenticada com e-mail mascarado.
 
+</details>
+
 ## 👥 Agradecimentos
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver autores</strong></summary>
 
 - **Autores** - Caio Oliveira
 - **Autores Contribuintes** - Isabelle Anjos
 - **Última Atualização Por/Data** - Agosto 2026
 
+</details>
+
 ## 🛡️ Declaração de Porto Seguro (Safe Harbor)
+
+<details class="workshop-step" markdown="1">
+<summary><strong>Ver declaração</strong></summary>
 
 O tutorial apresentado tem como objetivo traçar a orientação dos nossos produtos em geral. É destinado somente a fins informativos e não pode ser incorporado a um contrato. Ele não representa um compromisso de entrega de qualquer tipo de material, código ou funcionalidade e não deve ser considerado em decisões de compra. O desenvolvimento, a liberação, a data de disponibilidade e a precificação de quaisquer funcionalidades ou recursos descritos para produtos da Oracle estão sujeitos a mudanças e são de critério exclusivo da Oracle Corporation.
 
-Esta é a tradução de uma apresentação em inglês preparada para a sede da Oracle nos Estados Unidos. A tradução é realizada como cortesia e não está isenta de erros. Os recursos e funcionalidades podem não estar disponíveis em todos os países e idiomas. Caso tenha dúvidas, entre em contato com o representante de vendas da Oracle. 
+Esta é a tradução de uma apresentação em inglês preparada para a sede da Oracle nos Estados Unidos. A tradução é realizada como cortesia e não está isenta de erros. Os recursos e funcionalidades podem não estar disponíveis em todos os países e idiomas. Caso tenha dúvidas, entre em contato com o representante de vendas da Oracle.
+
+</details>
