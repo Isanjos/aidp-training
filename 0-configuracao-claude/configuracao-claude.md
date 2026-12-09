@@ -1,37 +1,44 @@
 # Laboratório 0 — Configuração Claude
 
-**Uma pessoa cria a instância. Cada pessoa conecta seu Claude com a própria conta OCI.**
+**Uma pessoa prepara o AIDP. Cada participante conecta o Claude Code com sua própria conta OCI.**
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:1em 0 1.5em;color:#213d34">
   <div style="flex:1 1 230px;background:#e8f2ed;border-radius:8px;padding:12px 14px">
     <strong><a href="#AVoucriareusaroAIDP">A · Vou criar e usar o AIDP</a></strong><br>
-    IAM → Criar → Compartilhar → Conectar
+    Confira o IAM → Crie a instância → Compartilhe e teste
   </div>
   <div style="flex:1 1 230px;background:#eef2f8;border-radius:8px;padding:12px 14px">
     <strong><a href="#BVouusaroAIDPjcriado">B · Vou usar o AIDP já criado</a></strong><br>
-    Receber acesso → Conectar
+    Receba os dados → Prepare seu perfil → Teste a conexão
   </div>
 </div>
 
 ## A. Vou criar e usar o AIDP
 
-### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A1</span> Copie o OCID do compartimento e peça a liberação no IAM
+### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A1</span> Copie o OCID e confirme o IAM
 
-**Quem cria o AIDP:** no Console OCI, abra **☰ → Identity & Security → Compartments**. Abra o compartimento do workshop e clique em **Details → OCID → Copy**. Se o compartimento estiver dentro de outro, abra primeiro o compartimento pai. Você também pode buscar pelo nome na barra superior. O print usa **IsabelleAnjos** como referência.
+- **Você:** em **Console OCI → ☰ → Identity & Security → Compartments**, abra o compartimento do workshop e clique em **Details → OCID → Copy**. Também dá para buscar o compartimento pelo nome na barra superior.
+- **Administrador OCI:** em **Domains → seu domínio → Groups**, confirme que o criador e a turma estão no mesmo grupo. Se o grupo já tem `manage ai-data-platforms` no compartimento do workshop, siga para **A2**. Na primeira instância do workshop, confira também **Create AI Data Platform → Add Policies → Advanced**.
+
+<details markdown="1">
+<summary><strong>Ver o print do botão Copy</strong></summary>
 
 ![Compartimentos do OCI. A seta aponta para o botão Copy ao lado do OCID ocultado.](images/iam-copiar-ocid.jpg)
 
-**Administrador OCI:** em **Identity & Security → Domains → seu domínio → Groups**, confirme que o criador e a turma estão no mesmo grupo OCI do workshop. Se a política desse grupo já inclui `manage ai-data-platforms` no compartimento do workshop, siga para A2. Para configurar a política pela primeira vez:
+</details>
 
-1. Abra **Identity & Security → Policies**. Selecione o compartimento do workshop e clique em **Create Policy**.
+<details markdown="1">
+<summary><strong>Administrador · Criar a política pela primeira vez</strong></summary>
+
+1. Em **Identity & Security → Policies**, selecione o compartimento do workshop e clique em **Create Policy**.
 
     ![Policies do OCI. Seta 1 aponta para o filtro Compartment e seta 2 para o botão Create Policy.](images/iam-criar-politica.jpg)
 
-2. Preencha **Name** e **Description**, confira **Compartment** e clique em **Show manual editor**.
+2. Preencha **Name** e **Description**. Confira **Compartment** e clique em **Show manual editor**.
 
     ![Formulário Create Policy. Seta 3 aponta para Compartment e seta 4 para Show manual editor.](images/iam-editor-manual.jpg)
 
-3. Copie a política abaixo. Troque o primeiro `<SUBSTITUA AQUI>` pelo **grupo** e o segundo pelo **OCID do compartimento**. Se o grupo estiver em um domínio personalizado, use `Domínio/Grupo`. Cole no editor e clique em **Create**.
+3. Copie a regra, preencha **grupo** e **OCID do compartimento** e clique em **Create**. Para um domínio personalizado, use `Domínio/Grupo`.
 
     ![Editor manual. Seta 5 aponta para onde colar as regras e seta 6 para Create.](images/iam-colar-e-criar.jpg)
 
@@ -42,9 +49,9 @@ allow group <SUBSTITUA AQUI> to manage autonomous-databases in compartment id <S
 </copy>
 ```
 
-A primeira linha permite que todos os membros do grupo criem, alterem e excluam instâncias **AIDP** no compartimento. Use a segunda se for criar o **Autonomous Database** no Laboratório 1. Restrinja essas permissões ao compartimento do workshop. Antes de criar sua primeira instância, peça ao administrador para conferir as regras do serviço em **Create AI Data Platform → Add Policies → Advanced**. [Criar política no Console](https://docs.oracle.com/en-us/iaas/Content/Identity/policymgmt/managingpolicies_topic-To_create_a_policy.htm) · [Políticas do AIDP](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/iam-policies-oracle-ai-data-platform.html) · [Políticas do Autonomous Database](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-database-iam-policies.html)
+A primeira regra permite aos membros do grupo criar, alterar e excluir instâncias AIDP no compartimento. Use a segunda apenas se for criar o Autonomous Database no Lab 1. [Políticas do AIDP](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/iam-policies-oracle-ai-data-platform.html)
 
-**Vault, se for usar no Laboratório 1.** Para permitir que a criação do banco use um segredo existente, o administrador preenche o **grupo**, o **OCID do compartimento do segredo** e o **OCID do segredo**. [Permissões do OCI Vault](https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/keypolicyreference.htm)
+**Se o Lab 1 usar um segredo do Vault**, preencha **grupo**, **OCID do compartimento do segredo** e **OCID do segredo**. [Permissões do OCI Vault](https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/keypolicyreference.htm)
 
 ```text
 <copy>
@@ -52,18 +59,15 @@ allow group <SUBSTITUA AQUI> to read secret-bundles in compartment id <SUBSTITUA
 </copy>
 ```
 
-### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A2</span> Prepare seu perfil e crie a instância
+</details>
+
+### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A2</span> Crie a instância
 
 <div style="background:#e8f2ed;border-left:4px solid #254e40;border-radius:6px;color:#213d34;padding:12px 14px;margin:1em 0">
-  <strong>Primeiro, <a href="#ParatodosPrepareseuperfilOCI">configure seu perfil OCI</a>. Depois volte aqui para criar a instância.</strong>
+  <strong>Primeiro, <a href="#ParatodosPrepareseuperfilOCI">configure seu perfil OCI</a>. Depois volte à etapa A2 para criar a instância.</strong>
 </div>
 
-Abra o **Claude Code local** com sua conta conectada. Tenha o **OCI CLI** instalado. Clique em **Copy**, troque os quatro campos `<SUBSTITUA AQUI>` e envie o prompt. [Instalar OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm)
-
-- **Perfil OCI** — o nome entre colchetes no arquivo local, como `AIDP-LAB`.
-- **Região** — o código da região do workshop, como `sa-saopaulo-1`.
-- **Compartimento** — o OCID que você copiou em A1.
-- **Nome da instância** — o nome que você quer ver no Console OCI.
+**Faça no Claude Code.** Instale o **OCI CLI**, clique em **Copy** e preencha os quatro campos. Use o OCID de **A1**, o nome do seu perfil OCI, o código da região e um nome para a instância. [Instalar OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm)
 
 ```text
 <copy>
@@ -80,12 +84,13 @@ Se o OCI recusar a operação, informe a etapa e o erro retornado.
 </copy>
 ```
 
-**Continue quando a instância estiver Active.** Se preferir criar pelo Console, siga os prints do [Laboratório 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform).
+**Avance quando a instância estiver `Active`.** Para criar pelo Console, siga o [Laboratório 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform).
 
-### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A3</span> Prepare o ambiente para a turma e conecte seu Claude
+### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A3</span> Compartilhe o ambiente e teste seu Claude
 
-1. Se precisar criar o cluster pelo Claude, [instale o Ask AIDP](#ParatodosConecteoClaudeaoAIDP) primeiro. Crie ou reutilize o workspace e o cluster Spark do [Laboratório 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform).
-2. [Copie a região e os três IDs](#ParatodosOndecopiarosIDs) e passe esses quatro dados à turma. Com seu próprio perfil OCI, [conecte seu Claude e teste o acesso](#ParatodosConecteoClaudeaoAIDP) também.
+1. **Prepare o workspace e o cluster Spark** no [Laboratório 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform). Se for criar o cluster no Claude, [instale o Ask AIDP](#ParatodosConecteoClaudeaoAIDP) primeiro.
+2. **Envie os dados à turma.** [Veja onde copiar](#ParatodosOndecopiarosIDs) a região, o OCID da instância, o ID do workspace e o ID do cluster.
+3. **Teste com sua própria conta.** [Conecte seu Claude Code](#ParatodosConecteoClaudeaoAIDP) usando esses dados.
 
 <details markdown="1">
 <summary><strong>Só se o teste falhar por falta de acesso no Workbench</strong></summary>
@@ -101,41 +106,42 @@ O `manage ai-data-platforms` vale para a instância no OCI. O Workbench controla
 
 ## B. Vou usar o AIDP já criado
 
-1. **Confirme seu acesso.** Fale com a pessoa responsável e confira que seu **usuário OCI** está no mesmo grupo do criador. Peça a **região**, o **OCID da instância**, o **ID do workspace** e o **ID do cluster**. Se o workspace ou o cluster não aparecer, peça a liberação no **Workbench**. Se já tem acesso e quer localizar os IDs, [veja os prints](#ParatodosOndecopiarosIDs).
-2. **Configure seu perfil OCI.** [Siga os passos](#ParatodosPrepareseuperfilOCI) com sua própria conta.
-3. **Conecte seu Claude.** [Rode o teste](#ParatodosConecteoClaudeaoAIDP) com os dados recebidos.
+1. **Receba os dados.** Confirme com o responsável que sua conta OCI está no grupo do workshop. Peça **região**, **OCID da instância**, **ID do workspace** e **ID do cluster**.
+2. **[Prepare seu perfil OCI](#ParatodosPrepareseuperfilOCI)** com sua própria conta.
+3. **[Conecte o Claude Code e rode o teste](#ParatodosConecteoClaudeaoAIDP)** com os dados recebidos.
 
 ## Para todos · Prepare seu perfil OCI
 
-Use sua própria conta OCI. Se já tem um perfil com chave de API para essa conta, use o perfil existente. Se o instrutor indicar token de sessão, siga a configuração correspondente. [Autenticação do Ask AIDP](https://github.com/oracle-samples/oracle-aidp-samples/tree/main/ai/claude-code-plugins/ask-aidp#configure)
+**Já tem um perfil com chave de API?** Abra `~/.oci/config` (Windows: `%USERPROFILE%\.oci\config`) e anote o nome entre colchetes. Exemplo: `[DEFAULT]` → `DEFAULT`.
 
-<div style="background:#e8f2ed;border-left:4px solid #38624e;border-radius:6px;color:#213d34;padding:12px 14px;margin:1em 0">
-  <strong>No Console OCI</strong><br>
-  Ícone do perfil → User settings → Tokens and keys → API keys → Add API key
-</div>
+<details markdown="1">
+<summary><strong>Ainda preciso criar minha chave de API</strong></summary>
 
-1. **Abra a tela da chave.** No canto superior direito do Console OCI, clique no ícone do perfil. Abra **User settings → Tokens and keys**. Em **API keys**, clique em **Add API key**. Se o menu mostrar **My profile**, procure **API Keys** em **Resources**.
+1. **Abra API keys.** No Console OCI, siga **Perfil → User settings → Tokens and keys → API keys → Add API key**. Se vir **My profile**, procure **API Keys** em **Resources**.
 
     ![Console OCI, aba Tokens and keys. A seta aponta para o botão Add API key.](images/perfil-add-api-key.jpg)
 
-2. **Baixe a chave privada.** Escolha **Generate API key pair → Download private key**. Guarde o arquivo `.pem` na pasta `.oci` do seu usuário. Se a pasta ainda não existir, crie-a com `mkdir -p ~/.oci` no macOS ou Linux, ou crie `.oci` dentro de `%USERPROFILE%` no Windows. Depois clique em **Add** para registrar a chave pública no OCI.
+2. **Baixe o `.pem`.** Escolha **Generate API key pair → Download private key**. Guarde o arquivo na pasta `.oci` do seu usuário e clique em **Add** para registrar a chave pública. Crie a pasta se precisar (`mkdir -p ~/.oci` no macOS/Linux).
 
     ![Diálogo Add API key. A seta 1 aponta para Generate API key pair e a seta 2 para Download private key.](images/perfil-baixar-pem.jpg)
 
-3. **Copie a configuração.** Na janela **Configuration File Preview**, clique em **Copy**. No seu computador, cole o bloco em `~/.oci/config` ou, no Windows, em `%USERPROFILE%\.oci\config`. Se o arquivo já existir, acrescente o bloco ao final e dê a ele um nome disponível, como `[AIDP-LAB]`.
+3. **Copie o perfil.** Em **Configuration File Preview**, clique em **Copy**. Cole no arquivo `config` da pasta `.oci`. Se o arquivo já existir, adicione o bloco ao final com um nome livre, por exemplo `[AIDP-LAB]`.
 
     ![Prévia da configuração sem os dados da conta. A seta aponta para o botão Copy.](images/perfil-copiar-config.jpg)
 
-4. **Aponte para o arquivo `.pem`.** Na linha `key_file=`, coloque o caminho completo da chave privada que você baixou, por exemplo `key_file=/Users/seu-usuario/.oci/aidp-lab.pem`. No macOS ou Linux, restrinja o acesso à chave com `chmod 600` seguido do caminho do arquivo. Mantenha a chave e a configuração no seu computador.
-5. **Preencha o prompt.** Use somente o nome entre colchetes no campo **Perfil OCI**. Se o bloco começa com `[AIDP-LAB]`, digite **`AIDP-LAB`**. Se começa com `[DEFAULT]`, digite **`DEFAULT`**.
+4. **Aponte para a chave.** Em `key_file=`, informe o caminho completo do `.pem`. No macOS/Linux, rode `chmod 600 caminho/da-chave.pem` com o caminho da sua chave. Guarde a chave localmente e anote o nome do perfil sem os colchetes.
 
-Para reabrir a configuração no OCI, volte a **API keys** e clique em **⋯ → View configuration file** na linha da chave. [Criar uma chave de assinatura](https://docs.oracle.com/en-us/iaas/Content/Identity/access/to_upload_an_API_signing_key.htm) · [Reabrir a configuração da chave](https://docs.oracle.com/en-us/iaas/Content/Identity/access/to_get_the_config_file_snippet_for_an_API_signing_key.htm)
+Para reabrir a prévia, clique em **API keys → ⋯ → View configuration file**. [Chave de API no OCI](https://docs.oracle.com/en-us/iaas/Content/Identity/access/to_upload_an_API_signing_key.htm) · [Autenticação do Ask AIDP](https://github.com/oracle-samples/oracle-aidp-samples/tree/main/ai/claude-code-plugins/ask-aidp#configure)
+
+</details>
+
+**Seu próximo passo:** [volte ao caminho A](#AVoucriareusaroAIDP) para criar a instância ou [conecte o Claude Code](#ParatodosConecteoClaudeaoAIDP) se já recebeu os dados.
 
 ## Para todos · Conecte o Claude ao AIDP
 
-### 1. Instale o Ask AIDP no Claude Code
+### 1. Instale o Ask AIDP
 
-Se já instalou o plugin, vá direto para o teste. Caso contrário, cole este prompt no Claude Code local.
+**Faça no Claude Code.** Clique em **Copy** e cole o prompt. Se o plugin já estiver instalado, vá para o teste.
 
 ```text
 <copy>
@@ -149,7 +155,9 @@ https://github.com/oracle/aidataplatform-sdk/releases
 
 ### 2. Teste a conexão
 
-Copie o prompt, preencha os cinco campos com a região, os IDs do ambiente compartilhado e o nome do seu perfil OCI. Envie no Claude Code local.
+Separe os **quatro dados do ambiente** e o **nome do seu perfil OCI**. Se precisar localizar algum dado, [veja os prints](#ParatodosOndecopiarosIDs).
+
+**Faça no Claude Code.** Clique em **Copy**, troque os cinco campos `<SUBSTITUA AQUI>` e envie.
 
 ```text
 <copy>
@@ -168,32 +176,36 @@ do workspace e do cluster. Faça apenas consultas de leitura.
 </copy>
 ```
 
-Se precisar reabrir a sessão, entre no Claude Code com as variáveis indicadas e peça: **“Execute o teste de conexão com o workspace e o cluster configurados.”**
-
-<div style="background:#e8f2ed;border-left:4px solid #38624e;border-radius:6px;color:#213d34;padding:14px;margin:1em 0">
-  <strong>Conexão confirmada</strong><br>
-  ✓ Workspace identificado · <code>exitCode: 0</code><br>
-  ✓ Cluster identificado · <code>exitCode: 0</code>
+<div style="background:#e8f2ed;border-left:4px solid #254e40;border-radius:6px;color:#213d34;padding:12px 14px;margin:1em 0">
+  <strong>Deu certo?</strong><br>
+  ✓ O teste retornou <code>exitCode: 0</code> para o workspace e o cluster.
 </div>
 
-Um cluster `STOPPED` ainda pode ser consultado. Para rodar notebooks depois, ele precisa estar `ACTIVE`.
+<details markdown="1">
+<summary><strong>Se precisar reabrir o Claude ou o cluster estiver parado</strong></summary>
+
+Reabra o Claude Code com as variáveis indicadas pelo plugin e peça **“Execute o teste de conexão com o workspace e o cluster configurados.”**
+
+O cluster `STOPPED` pode aparecer no teste. Para rodar notebooks, ele precisa estar `ACTIVE`.
+
+</details>
 
 ## Para todos · Onde copiar os IDs
 
 ### OCID e região da instância AIDP
 
-No Console OCI, abra **Analytics & AI → AI Data Platform**. Selecione a região e o compartimento da instância. Na linha da instância, clique em **⋯ → Copy OCID**. Use o código da região do workshop, como `sa-saopaulo-1`.
+**Console OCI → Analytics & AI → AI Data Platform → ⋯ → Copy OCID.** Selecione a região e o compartimento da instância. Anote também o código da região, como `sa-saopaulo-1`.
 
 ![Console OCI. Seta 1 aponta para o menu de três pontos da instância. Seta 2 aponta para Copy OCID.](images/copiar-instancia.jpg)
 
 ### ID do workspace
 
-Abra o Workbench pelo nome da instância. No menu lateral, abra **Workspaces**. Na linha do workspace que você vai usar, clique em **⋯ → Copy Id**.
+Abra a instância e siga **Workbench → Workspaces → ⋯ → Copy Id** na linha do workspace.
 
 ![Workbench. Seta 1 aponta para o menu de três pontos do workspace. Seta 2 aponta para Copy Id.](images/copiar-workspace.jpg)
 
 ### ID do cluster Spark
 
-Abra esse mesmo workspace e vá em **Compute → Clusters**. Na linha do cluster Spark, clique em **⋯ → Copy Id**.
+No mesmo workspace, siga **Compute → Clusters → ⋯ → Copy Id** na linha do cluster Spark.
 
 ![Workbench. Seta 1 aponta para o menu de três pontos do cluster Spark. Seta 2 aponta para Copy Id.](images/copiar-cluster.jpg)
