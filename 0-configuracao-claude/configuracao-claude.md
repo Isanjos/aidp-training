@@ -11,6 +11,7 @@
 Abra uma sessão **local** do Claude Code com sua conta conectada. Troque cada `<SUBSTITUA AQUI>` pelo valor indicado na linha. Os prints abaixo mostram onde copiar cada ID.
 
 ```text
+<copy>
 Instale os plugins do Oracle AI Data Platform deste repositório no meu Claude Code:
 https://github.com/oracle-samples/oracle-aidp-samples/tree/main/ai/claude-code-plugins
 
@@ -30,6 +31,7 @@ Monte o endpoint da API usando a região informada, como https://aidp.sa-saopaul
 Se eu precisar fazer login no OCI ou reabrir o Claude Code, me diga em qual etapa.
 Execute aidp_check_connection com includeCluster=true e mostre o nome e o estado
 do workspace e do cluster. Faça apenas consultas de leitura.
+</copy>
 ```
 
 Se precisar reabrir o Claude Code, peça que o Claude indique como iniciar a nova sessão com as variáveis configuradas. Nela, confira o **Ask AIDP** com `/mcp` e envie: **“Execute o teste de conexão com o workspace e o cluster configurados e me mostre o resultado.”**
