@@ -15,7 +15,7 @@
 
 ## A. Vou criar e usar o AIDP
 
-### A1. Copie o OCID do compartimento e peça a liberação no IAM
+### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A1</span> Copie o OCID do compartimento e peça a liberação no IAM
 
 **Quem cria o AIDP:** no Console OCI, abra **☰ → Identity & Security → Compartments**. Abra o compartimento do workshop e clique em **Details → OCID → Copy**. Se o compartimento estiver dentro de outro, abra primeiro o compartimento pai. Você também pode buscar pelo nome na barra superior. O print usa **IsabelleAnjos** como referência.
 
@@ -52,7 +52,7 @@ allow group <SUBSTITUA AQUI> to read secret-bundles in compartment id <SUBSTITUA
 </copy>
 ```
 
-### A2. Prepare seu perfil e crie a instância
+### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A2</span> Prepare seu perfil e crie a instância
 
 Primeiro [configure seu perfil OCI](#ParatodosPrepareseuperfilOCI). Depois volte aqui para criar a instância.
 
@@ -80,7 +80,7 @@ Se o OCI recusar a operação, informe a etapa e o erro retornado.
 
 **Continue quando a instância estiver Active.** Se preferir criar pelo Console, siga os prints do [Laboratório 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform).
 
-### A3. Prepare o ambiente para a turma e conecte seu Claude
+### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A3</span> Prepare o ambiente para a turma e conecte seu Claude
 
 1. Se precisar criar o cluster pelo Claude, [instale o Ask AIDP](#ParatodosConecteoClaudeaoAIDP) primeiro. Crie ou reutilize o workspace e o cluster Spark do [Laboratório 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform).
 2. Se faltar acesso no **Workbench**, abra **Workspaces → ⋯ → Permissions → New Permission** e dê à turma `USER` no workspace do workshop. Abra **Compute → cluster → Permissions → New Permission** e dê `Read` para consultar e anexar notebooks ao cluster. Se a turma precisar iniciar ou parar o cluster, use `Use`. [Permissões do Workbench](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/permissions-model.html)
@@ -88,9 +88,9 @@ Se o OCI recusar a operação, informe a etapa e o erro retornado.
 
 ## B. Vou usar o AIDP já criado
 
-1. Confirme com a pessoa responsável que seu **usuário OCI** está no mesmo grupo do criador. Peça a **região**, o **OCID da instância**, o **ID do workspace** e o **ID do cluster**. Se o workspace ou o cluster não aparecer, peça a liberação no **Workbench**. Se já tem acesso e quer localizar os IDs, [veja os prints](#ParatodosOndecopiarosIDs).
-2. [Configure seu perfil OCI](#ParatodosPrepareseuperfilOCI) com sua própria conta.
-3. [Conecte seu Claude e teste o acesso](#ParatodosConecteoClaudeaoAIDP) com os dados recebidos.
+1. **Confirme seu acesso.** Fale com a pessoa responsável e confira que seu **usuário OCI** está no mesmo grupo do criador. Peça a **região**, o **OCID da instância**, o **ID do workspace** e o **ID do cluster**. Se o workspace ou o cluster não aparecer, peça a liberação no **Workbench**. Se já tem acesso e quer localizar os IDs, [veja os prints](#ParatodosOndecopiarosIDs).
+2. **Configure seu perfil OCI.** [Siga os passos](#ParatodosPrepareseuperfilOCI) com sua própria conta.
+3. **Conecte seu Claude.** [Rode o teste](#ParatodosConecteoClaudeaoAIDP) com os dados recebidos.
 
 ## Para todos · Prepare seu perfil OCI
 
