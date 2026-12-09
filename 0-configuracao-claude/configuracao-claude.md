@@ -36,6 +36,7 @@ Se precisar reabrir o Claude Code, peça que o Claude indique como iniciar a nov
 
 ## 2. Encontre os dados no OCI
 
+<div>
 <div role="list" aria-label="Onde encontrar os dados" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin:1em 0;color:#213d34">
   <div role="listitem" style="background:#f3f6f3;border-left:4px solid #38624e;border-radius:6px;padding:14px">
     <strong>Região e OCID da instância</strong><br>
@@ -57,6 +58,7 @@ Se precisar reabrir o Claude Code, peça que o Claude indique como iniciar a nov
     No seu computador, abra <code>~/.oci/config</code>.<br>
     Copie apenas o nome entre colchetes, como <code>DEFAULT</code>.
   </div>
+</div>
 </div>
 
 Se ainda não tiver um perfil, confirme com o instrutor se deve usar chave de API ou token de sessão. Mantenha a chave privada, o token e o conteúdo do arquivo OCI no seu computador. [Acesso à instância](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/get-started-oracle-ai-data-platform.html) · [Como copiar IDs](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/known-issues.html) · [Configuração do Ask AIDP](https://github.com/oracle-samples/oracle-aidp-samples/tree/main/ai/claude-code-plugins/ask-aidp#configure)
