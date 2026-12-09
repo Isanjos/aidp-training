@@ -21,7 +21,7 @@
 
 Se o responsável já preparou o ambiente, reutilize `workspace01` e `spark01`.
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
 **1. Abra ou crie o workspace workspace01**
@@ -103,7 +103,7 @@ Abra **Workspaces → workspace01 → Compute → Clusters** e confira o estado 
 
 Use o compartimento do workshop. Reutilize os recursos compatíveis já preparados.
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
 **1. Crie ou reutilize o Autonomous Database 26ai**
@@ -225,7 +225,7 @@ No **Workbench → Master Catalog → Create Catalog**, use o tipo **Standard**,
 <details class="workshop-step" markdown="1">
 <summary><strong>Ver passos da etapa</strong></summary>
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
 **1. Ingestão no notebook_bronze**
@@ -408,7 +408,7 @@ ORDER BY cnt DESC
 <details class="workshop-step" markdown="1">
 <summary><strong>Ver passos da etapa</strong></summary>
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
 **1. Junção no notebook_silver**
@@ -536,7 +536,7 @@ df_analyze.describe().show(truncate=False)
 <details class="workshop-step" markdown="1">
 <summary><strong>Ver passos da etapa</strong></summary>
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Copiar prompt</strong></summary>
 
 **1. Agregação no notebook_gold**
@@ -617,7 +617,7 @@ spark.table("demo.gold.customer_class_agg_review").show(truncate=False)
 <details class="workshop-step" markdown="1">
 <summary><strong>Ver passos da etapa</strong></summary>
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
 **1. Replicação no notebook_adb**
@@ -721,7 +721,7 @@ alh_df_gold.show()
 <details class="workshop-step" markdown="1">
 <summary><strong>Ver passos da etapa</strong></summary>
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
 **1. Configure o workflow job01**
@@ -813,7 +813,7 @@ Depois de uma reexecução bem-sucedida, abra **job01 → Details → Schedule �
 
 O agente vai consultar os pedidos e a política de trocas.
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
 **1. Habilite AI Features**
@@ -1041,21 +1041,16 @@ Confira as três camadas de dados, a execução do workflow e as respostas do ag
 
 </details>
 
-## 👥 Agradecimentos
+<details class="workshop-meta" markdown="1">
+<summary>Créditos e declaração de Porto Seguro</summary>
 
-<details class="workshop-step" markdown="1">
-<summary><strong>Ver autores</strong></summary>
+**Agradecimentos**
 
 - **Autores** - Caio Oliveira
 - **Autores Contribuintes** - Isabelle Anjos
 - **Última atualização** - Agosto de 2026
 
-</details>
-
-## 🛡️ Declaração de Porto Seguro (Safe Harbor)
-
-<details class="workshop-step" markdown="1">
-<summary><strong>Ver declaração</strong></summary>
+**Declaração de Porto Seguro (Safe Harbor)**
 
 O tutorial apresentado tem como objetivo traçar a orientação dos nossos produtos em geral. É destinado somente a fins informativos e não pode ser incorporado a um contrato. Ele não representa um compromisso de entrega de qualquer tipo de material, código ou funcionalidade e não deve ser considerado em decisões de compra. O desenvolvimento, a liberação, a data de disponibilidade e a precificação de quaisquer funcionalidades ou recursos descritos para produtos da Oracle estão sujeitos a mudanças e são de critério exclusivo da Oracle Corporation.
 

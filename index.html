@@ -49,6 +49,42 @@
             margin-bottom: 1em;
         }
 
+        #module-content .workshop-claude {
+            border-inline-start: 2px solid #d6dfeb;
+            margin: .75em 0 1.25em;
+            padding-inline-start: .875em;
+        }
+
+        #module-content .workshop-claude > summary {
+            background: #f2f5fa;
+            border: 1px solid #d6dfeb;
+            border-radius: 6px;
+            color: #263b57;
+            cursor: pointer;
+            font-size: .9em;
+            max-width: 100%;
+            padding: .35em .65em;
+            width: fit-content;
+        }
+
+        #module-content .workshop-claude[open] > summary {
+            margin-bottom: .75em;
+        }
+
+        #module-content .workshop-meta {
+            display: block !important;
+            border-top: 1px solid #e4e4e4;
+            color: #515a61;
+            font-size: .875em;
+            margin-top: 2em;
+            padding-top: .75em;
+        }
+
+        #module-content .workshop-meta > summary {
+            cursor: pointer;
+            width: fit-content;
+        }
+
         #btn_toggle[hidden] {
             display: none !important;
         }

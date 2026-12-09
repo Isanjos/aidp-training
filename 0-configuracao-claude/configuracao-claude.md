@@ -70,7 +70,7 @@ allow group <SUBSTITUA AQUI> to read secret-bundles in compartment id <SUBSTITUA
   <strong>Primeiro, <a href="#ParatodosPrepareseuperfilOCI">configure seu perfil OCI</a>. Depois volte à etapa A2 para criar a instância.</strong>
 </div>
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Copiar prompt</strong></summary>
 
 **1. Crie a instância**
@@ -179,7 +179,7 @@ Para reabrir a prévia, clique em **API keys → ⋯ → View configuration file
 <details class="workshop-step" markdown="1">
 <summary><strong>Ver instalação e teste de conexão</strong></summary>
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
 **1. Instale o Ask AIDP**

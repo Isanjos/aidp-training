@@ -21,7 +21,7 @@ Para execução por SQLcl, use uma [conexão Oracle salva](https://docs.oracle.c
 <details class="workshop-step" markdown="1">
 <summary><strong>Ver passos da etapa</strong></summary>
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
 **1. Crie ou reutilize o usuário AI**
@@ -115,7 +115,7 @@ GRANT ADMINISTER REDACTION POLICY TO AI;
 <details class="workshop-step" markdown="1">
 <summary><strong>Ver passos da etapa</strong></summary>
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
 **1. Crie e teste a procedure de atualização**
@@ -238,7 +238,7 @@ END;
 <details class="workshop-step" markdown="1">
 <summary><strong>Ver passos da etapa</strong></summary>
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
 **1. Crie o workspace APEX para o schema AI**
@@ -507,7 +507,7 @@ COMMENT ON COLUMN AI.CUSTOMERS_ORDERS.PREFERRED_CARD IS
 <details class="workshop-step" markdown="1">
 <summary><strong>Ver passos da etapa</strong></summary>
 
-<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
 **1. Aplique Data Redaction à coluna de e-mail**
@@ -636,21 +636,16 @@ Confira o job de atualização, uma resposta do Select AI e a rota ORDS autentic
 
 </details>
 
-## 👥 Agradecimentos
+<details class="workshop-meta" markdown="1">
+<summary>Créditos e declaração de Porto Seguro</summary>
 
-<details class="workshop-step" markdown="1">
-<summary><strong>Ver autores</strong></summary>
+**Agradecimentos**
 
 - **Autores** - Caio Oliveira
 - **Autores Contribuintes** - Isabelle Anjos
 - **Última Atualização Por/Data** - Agosto 2026
 
-</details>
-
-## 🛡️ Declaração de Porto Seguro (Safe Harbor)
-
-<details class="workshop-step" markdown="1">
-<summary><strong>Ver declaração</strong></summary>
+**Declaração de Porto Seguro (Safe Harbor)**
 
 O tutorial apresentado tem como objetivo traçar a orientação dos nossos produtos em geral. É destinado somente a fins informativos e não pode ser incorporado a um contrato. Ele não representa um compromisso de entrega de qualquer tipo de material, código ou funcionalidade e não deve ser considerado em decisões de compra. O desenvolvimento, a liberação, a data de disponibilidade e a precificação de quaisquer funcionalidades ou recursos descritos para produtos da Oracle estão sujeitos a mudanças e são de critério exclusivo da Oracle Corporation.
 
