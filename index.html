@@ -11,6 +11,13 @@
     <script src="https://oracle-livelabs.github.io/common/redwood-hol/js/jquery-1.11.0.min.js"></script>
     <script src="https://oracle-livelabs.github.io/common/redwood-hol/js/jquery-ui-1.10.4.custom.js"></script>
     <script src="https://oracle-livelabs.github.io/common/redwood-hol/js/main.min.js"></script>
+    <script>
+        // Use the public LiveLabs assets for the renderer's startup requests on GitHub Pages.
+        const liveLabsAssets = 'https://oracle-livelabs.github.io/common/redwood-hol/js/';
+        window.showdown = `${liveLabsAssets}showdown.min.js`;
+        window.highlight = `${liveLabsAssets}highlight.min.js`;
+        window.freesqlEmbedLoader = `${liveLabsAssets}freesql-embed-loader.min.js`;
+    </script>
 
     <link rel="stylesheet" href="https://oracle-livelabs.github.io/common/redwood-hol/css/style.min.css" />
     <link rel="shortcut icon" href="https://oracle-livelabs.github.io/common/redwood-hol/img/favicon.ico" />
