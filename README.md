@@ -221,11 +221,13 @@ Antes de iniciar, recomenda-se possuir:
 
 ### 1. Acessa o conteudo
 
-Acesse esse github como página web: https://caiogusto2.github.io/workshop-dataplatform
+Abra o [workshop no GitHub Pages](https://isanjos.github.io/aidp-training/).
 
 ### 2. Prepare o ambiente
 
 Siga inicialmente as instruções de preparação do laboratório e crie os recursos OCI necessários.
+
+Para usar o Claude Code com o AIDP, siga o [Laboratório 0 — Configuração Claude](https://isanjos.github.io/aidp-training/?lab=configuracao-claude).
 
 ### 3. Execute a Parte 1
 
