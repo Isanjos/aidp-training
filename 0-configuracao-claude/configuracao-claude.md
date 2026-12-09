@@ -15,6 +15,9 @@
 
 ## A. Vou criar e usar o AIDP
 
+<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<summary><strong>Ver etapas A1 a A3</strong></summary>
+
 ### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A1</span> Copie o OCID e confirme o IAM
 
 - **Você:** em **Console OCI → ☰ → Identity & Security → Compartments**, abra o compartimento do workshop e clique em **Details → OCID → Copy**. Também dá para buscar o compartimento pelo nome na barra superior.
@@ -67,6 +70,11 @@ allow group <SUBSTITUA AQUI> to read secret-bundles in compartment id <SUBSTITUA
   <strong>Primeiro, <a href="#ParatodosPrepareseuperfilOCI">configure seu perfil OCI</a>. Depois volte à etapa A2 para criar a instância.</strong>
 </div>
 
+<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<summary><strong>Faça no Claude · Copiar prompt</strong></summary>
+
+**1. Crie a instância**
+
 **Faça no Claude Code.** Instale o **OCI CLI**, clique em **Copy** e preencha os quatro campos. Use o OCID de **A1**, o nome do seu perfil OCI, o código da região e um nome para a instância. [Instalar OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm)
 
 ```text
@@ -83,6 +91,8 @@ Acompanhe a criação e mostre o estado, a região, o OCID e o workspace inicial
 Se o OCI recusar a operação, informe a etapa e o erro retornado.
 </copy>
 ```
+
+</details>
 
 <details markdown="1" style="background:#eef2f8;color:#263b57;border:1px solid #d6dfeb;border-radius:8px;padding:10px 14px;margin:.5em 0">
 <summary><strong>Caminho manual · Criar a instância no Console OCI</strong></summary>
@@ -116,6 +126,8 @@ O `manage ai-data-platforms` vale para a instância no OCI. O Workbench controla
 - **Cluster** → em **Compute → cluster → Permissions → New Permission**, conceda `Read` para consultar e anexar notebooks ou `Use` se a turma também for iniciar ou parar o cluster.
 
 [Permissões do Workbench](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/permissions-model.html)
+
+</details>
 
 </details>
 
@@ -154,7 +166,10 @@ Para reabrir a prévia, clique em **API keys → ⋯ → View configuration file
 
 ## Para todos · Conecte o Claude ao AIDP
 
-### 1. Instale o Ask AIDP
+<details markdown="1" style="background:#e8f2ed;color:#213d34;border:1px solid #cbded4;border-radius:8px;padding:10px 14px;margin:.5em 0">
+<summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
+
+**1. Instale o Ask AIDP**
 
 **Faça no Claude Code.** Clique em **Copy** e cole o prompt. Se o plugin já estiver instalado, vá para o teste.
 
@@ -168,7 +183,7 @@ https://github.com/oracle/aidataplatform-sdk/releases
 </copy>
 ```
 
-### 2. Teste a conexão
+**2. Teste a conexão**
 
 Separe os **quatro dados do ambiente** e o **nome do seu perfil OCI**. Se precisar localizar algum dado, [veja os prints](#ParatodosOndecopiarosIDs).
 
@@ -190,6 +205,8 @@ Execute aidp_check_connection com includeCluster=true e mostre o nome e o estado
 do workspace e do cluster. Faça apenas consultas de leitura.
 </copy>
 ```
+
+</details>
 
 <div style="background:#e8f2ed;border-left:4px solid #254e40;border-radius:6px;color:#213d34;padding:12px 14px;margin:1em 0">
   <strong>Deu certo?</strong><br>
