@@ -96,20 +96,27 @@ Use o compartimento do workshop. Reutilize os recursos compatíveis já preparad
 <details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Ver prompts da etapa</strong></summary>
 
-### 1. Crie ou reutilize o Autonomous Database 26ai
+### 1. Crie ou reutilize o Autonomous AI Lakehouse 26ai
+
+Use a modalidade paga padrão do **Lakehouse Serverless**. Confirme com o instrutor a capacidade do workshop. O mínimo é **2 ECPUs e 1 TB**. [Capacidade do Lakehouse](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-compute-models.html)
 
 ```text
 <copy>
-Provisione o Autonomous AI Database Serverless 26ai do laboratório pelo OCI CLI.
+Provisione o Autonomous AI Lakehouse 26ai Serverless na modalidade paga padrão pelo OCI CLI.
 Use o mesmo perfil, região e compartimento da instância AIDP.
-Nome do banco: <SUBSTITUA AQUI>
-Modalidade aprovada (Always Free ou paga com ECPU e armazenamento definidos): <SUBSTITUA AQUI>
-OCID do segredo OCI Vault existente com a senha ADMIN: <SUBSTITUA AQUI>
-Procure o banco pelo nome e reutilize se for compatível. Se precisar criar, execute
-oci db autonomous-database create, com workload Lakehouse (LH), versão 26ai e --secret-id.
-Respeite a modalidade indicada. Se a região não oferecer essa modalidade ou se ECPU e armazenamento
-de uma modalidade paga estiverem em aberto, peça os valores antes de criar.
-Acompanhe até AVAILABLE e retorne o nome, a versão, o estado e o OCID do banco.
+Nome do banco (comece com letra e use apenas letras e números): <SUBSTITUA AQUI>
+ECPUs aprovadas: <SUBSTITUA AQUI>
+Armazenamento aprovado em TB: <SUBSTITUA AQUI>
+OCID do segredo OCI Vault existente com a senha ADMIN, se houver: <SUBSTITUA AQUI>
+
+Reutilize um banco com esse nome somente se ele já for Lakehouse 26ai Serverless na modalidade paga padrão.
+Se houver um banco incompatível com o mesmo nome, informe a diferença e peça outro nome antes de criar.
+Para criar, use oci db autonomous-database create com --db-workload LH --db-version 26ai
+--is-dedicated false --is-dev-tier false --is-free-tier false --compute-model ECPU,
+--compute-count e --data-storage-size-in-tbs com os valores aprovados.
+Se faltar capacidade aprovada, peça os valores. Se faltar o segredo, guie a criação pelo Console para eu digitar a senha ADMIN lá.
+Use --secret-id quando houver um segredo existente. Mantenha a modalidade paga padrão em qualquer caminho.
+Acompanhe até AVAILABLE e retorne nome, versão, workload, modalidade, capacidade, estado e OCID.
 </copy>
 ```
 
@@ -135,7 +142,7 @@ Confirme o caminho /Volumes/demo/default/vol01 e se posso acessá-lo no workspac
 
 ```text
 <copy>
-Configure o catálogo externo adb01 para o Autonomous Database 26ai do laboratório,
+Configure o catálogo externo adb01 para o Autonomous AI Lakehouse 26ai da etapa 2,
 usando o serviço Medium. Use uma conexão ou credencial segura existente, se disponível.
 Se precisar informar a wallet ou a senha, guie-me no formulário Master Catalog → Create Catalog
 → External. Depois, valide a conexão com uma consulta de leitura e mostre o resultado.
@@ -147,10 +154,10 @@ Se precisar informar a wallet ou a senha, guie-me no formulário Master Catalog 
 <details class="workshop-manual" markdown="1">
 <summary><strong>Caminho manual · Ver passos e prints</strong></summary>
 
-### 1. Crie ou reutilize o Autonomous Database 26ai
+### 1. Crie ou reutilize o Autonomous AI Lakehouse 26ai
 
 1. No Console OCI, abra **Autonomous AI Database** e clique em **Create Autonomous Database**. Selecione **Serverless**, workload **Lakehouse** e versão **26ai**.
-2. Use **Always Free** se disponível ou a capacidade paga aprovada pelo instrutor. Defina a senha **ADMIN** no Console e clique em **Create**. O print mostra um exemplo de preenchimento.
+2. Deixe **Developer** e **Always Free** desativados. Informe as **ECPUs** e o **armazenamento em TB** aprovados pelo instrutor. Defina a senha **ADMIN** no Console e clique em **Create**.
 
 ![Menu OCI com o serviço Autonomous Database](images/link_adb.png)
 
@@ -160,7 +167,7 @@ Se precisar informar a wallet ou a senha, guie-me no formulário Master Catalog 
 
 ![Campos de senha ADMIN e opções finais da criação do banco](images/form03_adb.png)
 
-**Pronto quando:** o banco 26ai estiver em estado `AVAILABLE`. Para o prompt, use o OCID de um segredo Vault existente com a senha ADMIN.
+**Pronto quando:** o Lakehouse 26ai Serverless estiver `AVAILABLE` na modalidade paga padrão.
 
 ### 2. Crie o catálogo Standard demo
 
@@ -770,9 +777,9 @@ O agente vai consultar os pedidos e a política de trocas.
 
 ```text
 <copy>
-Verifique se AI Features está ativo na instância do laboratório e se o banco habilitado é compatível.
-Se precisar habilitar, guie-me em Home → Enable AI Features com o Autonomous AI Lakehouse compatível
-com esta instância. Confirme o estado antes de partir para a Knowledge Base.
+Verifique se AI Features está ativo na instância do laboratório e se usa o Lakehouse 26ai Serverless da etapa 2.
+Se precisar habilitar, guie-me em Home → Enable AI Features e selecione esse Lakehouse existente.
+Confirme o estado antes de partir para a Knowledge Base.
 </copy>
 ```
 
