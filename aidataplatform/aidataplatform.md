@@ -775,13 +775,28 @@ O agente vai consultar os pedidos e a política de trocas.
 
 ### 1. Habilite AI Features
 
+Se aparecer **Enable AIDP instance** ao abrir agentes ou Knowledge Bases, use o prompt abaixo.
+
 ```text
 <copy>
-Verifique se AI Features está ativo na instância do laboratório e se usa o Lakehouse 26ai Serverless da etapa 2.
-Se precisar habilitar, guie-me em Home → Enable AI Features e selecione esse Lakehouse existente.
-Confirme o estado antes de partir para a Knowledge Base.
+Habilite AI Features na instância AIDP do workshop usando o Lakehouse 26ai Serverless pago da etapa 2.
+Perfil OCI: <SUBSTITUA AQUI>
+Região: <SUBSTITUA AQUI>
+OCID da instância AIDP: <SUBSTITUA AQUI>
+OCID do Lakehouse existente: <SUBSTITUA AQUI>
+OCID do segredo Vault com a senha ADMIN, se houver: <SUBSTITUA AQUI>
+
+Confira se o Lakehouse está AVAILABLE e se AI Features já está habilitado com esse mesmo banco.
+Se precisar habilitar e houver um segredo autorizado, execute oci ai-data-platform ai-data-platform enable-ai-feature
+com --ai-data-platform-id, --vector-db-id e --vector-db-admin-secret-id. Vincule somente o banco existente informado.
+Se faltar o segredo, guie-me em Go to Home → AI Integration → Enable ou Upgrade → Choose existing.
+Vou selecionar o Lakehouse da etapa 2 e digitar a senha ADMIN no Console.
+Se faltar uma política IAM, informe o que o OCI pediu para o administrador revisar.
+Acompanhe a solicitação e confirme AI Features habilitado antes de avançar para a Knowledge Base.
 </copy>
 ```
+
+[Habilitar AI Features com um Lakehouse existente](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/ai-feature-enablement.html) · [Comando no OCI CLI](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/ai-data-platform/ai-data-platform/enable-ai-feature.html)
 
 ### 2. Crie a Knowledge Base pdf01
 
@@ -862,7 +877,7 @@ Workbench qualquer indicador que a API ou o plugin não exponha.
 
 ### 1. Habilite AI Features
 
-No **Workbench → Home → Enable AI Features**, selecione o Autonomous AI Lakehouse 26ai criado no workshop e conclua a configuração.
+Se aparecer **Enable AIDP instance**, clique em **Go to Home**. Em **AI Integration**, clique em **Enable** ou **Upgrade** e selecione **Choose existing**. Escolha o Lakehouse 26ai da etapa 2, informe a senha **ADMIN** no formulário e conclua.
 
 ![Tela Enable AI Features e seleção do banco Autonomous](images/ajuste01.png)
 
