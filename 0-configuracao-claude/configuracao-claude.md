@@ -131,12 +131,9 @@ Se o OCI recusar a operação, informe a etapa e o erro retornado.
 ## Para todos · Prepare seu perfil OCI
 
 <details class="workshop-step" markdown="1">
-<summary><strong>Ver configuração do perfil OCI</strong></summary>
+<summary><strong>Criar a chave de API e configurar o perfil OCI</strong></summary>
 
-**Já tem um perfil com chave de API?** Abra `~/.oci/config` (Windows: `%USERPROFILE%\.oci\config`) e anote o nome entre colchetes. Exemplo: `[DEFAULT]` → `DEFAULT`.
-
-<details markdown="1">
-<summary><strong>Ainda preciso criar minha chave de API</strong></summary>
+Crie uma chave de API na sua própria conta OCI para usar no workshop.
 
 1. **Abra API keys.** No Console OCI, siga **Perfil → User settings → Tokens and keys → API keys → Add API key**. Se vir **My profile**, procure **API Keys** em **Resources**.
 
@@ -146,15 +143,13 @@ Se o OCI recusar a operação, informe a etapa e o erro retornado.
 
     ![Diálogo Add API key. A seta 1 aponta para Generate API key pair e a seta 2 para Download private key.](images/perfil-baixar-pem.jpg)
 
-3. **Copie o perfil.** Em **Configuration File Preview**, clique em **Copy**. Cole no arquivo `config` da pasta `.oci`. Se o arquivo já existir, adicione o bloco ao final com um nome livre, por exemplo `[AIDP-LAB]`.
+3. **Copie o perfil.** Em **Configuration File Preview**, clique em **Copy**. Cole em `~/.oci/config` (no Windows, `%USERPROFILE%\.oci\config`). Se o arquivo já existir, adicione o bloco ao final com um nome livre, por exemplo `[AIDP-LAB]`.
 
     ![Prévia da configuração sem os dados da conta. A seta aponta para o botão Copy.](images/perfil-copiar-config.jpg)
 
 4. **Aponte para a chave.** Em `key_file=`, informe o caminho completo do `.pem`. No macOS/Linux, rode `chmod 600 caminho/da-chave.pem` com o caminho da sua chave. Guarde a chave localmente e anote o nome do perfil sem os colchetes.
 
 Para reabrir a prévia, clique em **API keys → ⋯ → View configuration file**. [Chave de API no OCI](https://docs.oracle.com/en-us/iaas/Content/Identity/access/to_upload_an_API_signing_key.htm) · [Autenticação do Ask AIDP](https://github.com/oracle-samples/oracle-aidp-samples/tree/main/ai/claude-code-plugins/ask-aidp#configure)
-
-</details>
 
 **Seu próximo passo:** [volte ao caminho A](#AVoucriareusaroAIDP) para criar a instância ou [conecte o Claude Code](#ParatodosConecteoClaudeaoAIDP) se já recebeu os dados.
 
