@@ -51,14 +51,6 @@ allow group <SUBSTITUA AQUI> to manage autonomous-databases in compartment id <S
 
 A primeira regra permite aos membros do grupo criar, alterar e excluir instâncias AIDP no compartimento. Use a segunda apenas se for criar o Autonomous Database no Lab 1. [Políticas do AIDP](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/iam-policies-oracle-ai-data-platform.html)
 
-**Se o Lab 1 usar um segredo do Vault**, preencha **grupo**, **OCID do compartimento do segredo** e **OCID do segredo**. [Permissões do OCI Vault](https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/keypolicyreference.htm)
-
-```text
-<copy>
-allow group <SUBSTITUA AQUI> to read secret-bundles in compartment id <SUBSTITUA AQUI> where target.secret.id = '<SUBSTITUA AQUI>'
-</copy>
-```
-
 ### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A2</span> Crie a instância
 
 <div style="background:#e8f2ed;border-left:4px solid #254e40;border-radius:6px;color:#213d34;padding:12px 14px;margin:1em 0">
