@@ -21,7 +21,6 @@
 ### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A1</span> Copie o OCID e confirme o IAM
 
 - **Você:** em **Console OCI → ☰ → Identity & Security → Compartments**, abra o compartimento do workshop e clique em **Details → OCID → Copy**. Também dá para buscar o compartimento pelo nome na barra superior.
-- **Administrador OCI:** em **Domains → seu domínio → Groups**, confirme que o criador e a turma estão no mesmo grupo. Se o grupo já tem `manage ai-data-platforms` no compartimento do workshop, siga para **A2**. Na primeira instância do workshop, confira também **Create AI Data Platform → Add Policies → Advanced**.
 
 <details markdown="1">
 <summary><strong>Ver o print do botão Copy</strong></summary>
@@ -29,6 +28,8 @@
 ![Compartimentos do OCI. A seta aponta para o botão Copy ao lado do OCID ocultado.](images/iam-copiar-ocid.jpg)
 
 </details>
+
+- **Administrador OCI:** em **Domains → seu domínio → Groups**, confirme que o criador e a turma estão no mesmo grupo.
 
 <details markdown="1">
 <summary><strong>Administrador · Criar a política pela primeira vez</strong></summary>
