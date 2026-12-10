@@ -1,24 +1,22 @@
 # Laboratório 0 — Configuração Claude
 
-**Uma pessoa prepara o AIDP. Cada participante conecta o Claude Code com sua própria conta OCI.**
+Uma pessoa prepara o ambiente. Cada participante cria sua própria chave de API e testa a conexão no Claude Code.
 
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin:1em 0 1.5em;color:#213d34">
-  <div style="flex:1 1 230px;background:#e8f2ed;border-radius:8px;padding:12px 14px">
-    <strong><a href="#AVoucriareusaroAIDP">A · Vou criar e usar o AIDP</a></strong><br>
-    Copie o OCID → Crie a instância → Compartilhe e teste
-  </div>
-  <div style="flex:1 1 230px;background:#eef2f8;border-radius:8px;padding:12px 14px">
-    <strong><a href="#BVouusaroAIDPjcriado">B · Vou usar o AIDP já criado</a></strong><br>
-    Receba os dados → Prepare seu perfil → Teste a conexão
-  </div>
+<div class="lab0-paths">
+  <a class="lab0-path" href="#AVoucriareusaroAIDP">
+    <strong>A · Vou criar e usar o AIDP</strong>
+    Configure o acesso, crie a instância e compartilhe os dados com a turma.
+  </a>
+  <a class="lab0-path" href="#BVouusaroAIDPjcriado">
+    <strong>B · Vou usar o AIDP já criado</strong>
+    Crie sua chave, receba os dados do ambiente e teste a conexão.
+  </a>
 </div>
 
 ## A. Vou criar e usar o AIDP
 
-<details class="workshop-step" markdown="1">
-<summary><strong>Ver etapas A1 a A3</strong></summary>
-
-### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A1</span> Administrador OCI · Configurar o acesso do grupo
+<details class="workshop-step" id="lab0-a1" markdown="1">
+<summary><strong><span class="lab0-step-number">A1</span> Administrador OCI · Configurar o acesso do grupo</strong></summary>
 
 #### 1. Copie o OCID do compartimento
 
@@ -51,18 +49,23 @@ allow group <SUBSTITUA AQUI> to manage autonomous-databases in compartment id <S
 
 A primeira regra permite aos membros do grupo criar, alterar e excluir instâncias AIDP no compartimento. Use a segunda apenas se for criar o Autonomous Database no Lab 1. [Políticas do AIDP](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/iam-policies-oracle-ai-data-platform.html)
 
-### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A2</span> Crie a instância
+**Guarde o OCID do compartimento** e siga para [A2 · Crie a instância](#lab0-a2).
 
-<div style="background:#e8f2ed;border-left:4px solid #254e40;border-radius:6px;color:#213d34;padding:12px 14px;margin:1em 0">
-  <strong>Primeiro, <a href="#ParatodosPrepareseuperfilOCI">configure seu perfil OCI</a>. Depois volte à etapa A2 para criar a instância.</strong>
+</details>
+
+<details class="workshop-step" id="lab0-a2" markdown="1">
+<summary><strong><span class="lab0-step-number">A2</span> Crie a instância</strong></summary>
+
+Escolha um dos caminhos abaixo. Tenha em mãos o **OCID do compartimento** da A1, a **região do workshop** e o **nome da instância**.
+
+<div class="lab0-note">
+  <strong>Vai usar o Claude Code?</strong> Primeiro, <a href="#ParatodosPrepareseuperfilOCI">crie sua chave de API e configure seu perfil OCI</a>. Depois volte à A2.
 </div>
 
 <details class="workshop-claude" markdown="1">
 <summary><strong>Faça no Claude · Copiar prompt</strong></summary>
 
-#### 1. Crie a instância
-
-**Faça no Claude Code.** Instale o **OCI CLI**, clique em **Copy** e preencha os quatro campos. Use o OCID de **A1**, o nome do seu perfil OCI, o código da região e um nome para a instância. [Instalar OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm)
+[Instale o OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm). Copie o prompt, preencha os quatro campos e envie no Claude Code.
 
 ```text
 <copy>
@@ -96,24 +99,35 @@ Se o OCI recusar a operação, informe a etapa e o erro retornado.
 
 </details>
 
-**Avance quando a instância estiver `Active`.**
+Quando a instância estiver **Active**, guarde a **região** e o **OCID da instância**. Siga para [A3 · Prepare e compartilhe o ambiente](#lab0-a3).
 
-### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A3</span> Compartilhe o ambiente e teste seu Claude
+</details>
 
-1. **Prepare o workspace e o cluster Spark** no [Laboratório 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform#1Prepareoworkspaceeocluster). Se for criar o cluster no Claude, [instale o Ask AIDP](#ParatodosConecteoClaudeaoAIDP) primeiro.
-2. **Envie os dados à turma.** [Veja onde copiar](#ParatodosOndecopiarosIDs) a região, o OCID da instância, o ID do workspace e o ID do cluster.
-3. **Teste com sua própria conta.** [Conecte seu Claude Code](#ParatodosConecteoClaudeaoAIDP) usando esses dados.
+<details class="workshop-step" id="lab0-a3" markdown="1">
+<summary><strong><span class="lab0-step-number">A3</span> Prepare e compartilhe o ambiente</strong></summary>
+
+1. **Prepare o workspace e o cluster Spark.** Siga a [primeira etapa do Lab 1](https://isanjos.github.io/aidp-training/?lab=aidataplatform#1Prepareoworkspaceeocluster). Se for usar o Claude nessa etapa, [instale o Ask AIDP](#ParatodosConecteoClaudeaoAIDP) primeiro. Você pode instalar o plugin antes de ter os IDs.
+2. **Envie à turma os quatro dados do ambiente.** Compartilhe a **região**, o **OCID da instância**, o **ID do workspace** e o **ID do cluster Spark**. [Veja onde copiar cada dado](#ParatodosOndecopiarosIDs).
+3. **Teste você também.** Com sua própria conta OCI, [conecte o Claude Code e teste o acesso](#ParatodosConecteoClaudeaoAIDP).
 
 </details>
 
 ## B. Vou usar o AIDP já criado
 
 <details class="workshop-step" markdown="1">
-<summary><strong>Ver passos para participar</strong></summary>
+<summary><strong>Ver os três passos para participar</strong></summary>
 
-1. **Receba os dados.** Confirme com o responsável que sua conta OCI está no grupo do workshop. Peça **região**, **OCID da instância**, **ID do workspace** e **ID do cluster**.
-2. **[Prepare seu perfil OCI](#ParatodosPrepareseuperfilOCI)** com sua própria conta.
-3. **[Conecte o Claude Code e rode o teste](#ParatodosConecteoClaudeaoAIDP)** com os dados recebidos.
+#### 1. Configure seu acesso OCI
+
+Confirme com o responsável que sua conta está no grupo do workshop. [Crie sua chave de API e configure seu perfil OCI](#ParatodosPrepareseuperfilOCI).
+
+#### 2. Receba os dados do ambiente
+
+Peça ao responsável a **região**, o **OCID da instância**, o **ID do workspace** e o **ID do cluster Spark**.
+
+#### 3. Teste no Claude Code
+
+Use os quatro dados do ambiente e o nome do seu perfil pessoal para [instalar o plugin e testar a conexão](#ParatodosConecteoClaudeaoAIDP).
 
 </details>
 
@@ -140,7 +154,7 @@ Crie uma chave de API na sua própria conta OCI para usar no workshop.
 
 Para reabrir a prévia, clique em **API keys → ⋯ → View configuration file**. [Chave de API no OCI](https://docs.oracle.com/en-us/iaas/Content/Identity/access/to_upload_an_API_signing_key.htm) · [Autenticação do Ask AIDP](https://github.com/oracle-samples/oracle-aidp-samples/tree/main/ai/claude-code-plugins/ask-aidp#configure)
 
-**Seu próximo passo:** [volte ao caminho A](#AVoucriareusaroAIDP) para criar a instância ou [conecte o Claude Code](#ParatodosConecteoClaudeaoAIDP) se já recebeu os dados.
+Guarde o **nome do perfil sem colchetes**, por exemplo `AIDP-LAB`. Se você vai criar a instância, [volte à A2](#lab0-a2). Se já recebeu os dados do ambiente, [conecte o Claude Code](#ParatodosConecteoClaudeaoAIDP).
 
 </details>
 
@@ -154,7 +168,7 @@ Para reabrir a prévia, clique em **API keys → ⋯ → View configuration file
 
 ### 1. Instale o Ask AIDP
 
-**Faça no Claude Code.** Clique em **Copy** e cole o prompt. Se o plugin já estiver instalado, vá para o teste.
+Copie este prompt no **Claude Code**. Você pode instalar o plugin antes de receber os dados do ambiente. Se já tiver o Ask AIDP instalado, vá para o teste.
 
 ```text
 <copy>
@@ -168,9 +182,12 @@ https://github.com/oracle/aidataplatform-sdk/releases
 
 ### 2. Teste a conexão
 
-Separe os **quatro dados do ambiente** e o **nome do seu perfil OCI**. Se precisar localizar algum dado, [veja os prints](#ParatodosOndecopiarosIDs).
+Copie o prompt no **Claude Code** e preencha os cinco campos `<SUBSTITUA AQUI>`.
 
-**Faça no Claude Code.** Clique em **Copy**, troque os cinco campos `<SUBSTITUA AQUI>` e envie.
+| O que preencher | Onde encontrar |
+| --- | --- |
+| Região, OCID da instância, ID do workspace e ID do cluster | Receba do responsável ou [copie pelos prints](#ParatodosOndecopiarosIDs). |
+| Nome do perfil OCI | Use o nome que você anotou ao [configurar seu perfil](#ParatodosPrepareseuperfilOCI). |
 
 ```text
 <copy>
@@ -191,17 +208,14 @@ do workspace e do cluster. Faça apenas consultas de leitura.
 
 </details>
 
-<div style="background:#e8f2ed;border-left:4px solid #254e40;border-radius:6px;color:#213d34;padding:12px 14px;margin:1em 0">
-  <strong>Deu certo?</strong><br>
-  ✓ O teste retornou <code>exitCode: 0</code> para o workspace e o cluster.
+<div class="lab0-note">
+  <strong>Conexão validada</strong> quando o teste retornar <code>exitCode: 0</code> para o workspace e o cluster. Para rodar notebooks, o cluster também precisa estar <code>ACTIVE</code>.
 </div>
 
 <details markdown="1">
-<summary><strong>Se precisar reabrir o Claude ou o cluster estiver parado</strong></summary>
+<summary><strong>Se o Claude pedir para reabrir</strong></summary>
 
 Reabra o Claude Code com as variáveis indicadas pelo plugin e peça **“Execute o teste de conexão com o workspace e o cluster configurados.”**
-
-O cluster `STOPPED` pode aparecer no teste. Para rodar notebooks, ele precisa estar `ACTIVE`.
 
 </details>
 

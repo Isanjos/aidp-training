@@ -114,6 +114,59 @@
             width: fit-content;
         }
 
+        #module-content .lab0-paths {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: .75rem;
+            margin: 1rem 0 1.75rem;
+        }
+
+        #module-content .lab0-path {
+            display: block;
+            background: #edf4f0;
+            border: 1px solid #cbded4;
+            border-radius: 8px;
+            color: #213d34;
+            padding: .9rem 1rem;
+            text-decoration: none;
+        }
+
+        #module-content .lab0-path + .lab0-path {
+            background: #f2f5fa;
+            border-color: #d6dfeb;
+            color: #263b57;
+        }
+
+        #module-content .lab0-path strong {
+            display: block;
+            margin-bottom: .25em;
+            text-decoration: underline;
+        }
+
+        #module-content .lab0-path:focus-visible,
+        #module-content .lab0-path:hover {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+
+        #module-content .lab0-step-number {
+            display: inline-block;
+            background: #254e40;
+            border-radius: 5px;
+            color: #fff;
+            margin-inline-end: .4em;
+            padding: .12em .42em;
+        }
+
+        #module-content .lab0-note {
+            background: #f2f5f7;
+            border-inline-start: 4px solid #55747a;
+            border-radius: 6px;
+            color: #23383c;
+            margin: 1rem 0;
+            padding: .65rem .9rem;
+        }
+
         #btn_toggle[hidden] {
             display: none !important;
         }
@@ -194,7 +247,9 @@
                 // Keep LiveLabs' sidebar and existing deep links tied to this step.
                 const previous = heading.previousElementSibling;
                 const anchor = previous === toggle ? toggle.previousElementSibling : previous;
-                if (anchor?.dataset.unique) workshopSteps.set(anchor.dataset.unique, step);
+                const headingKey = anchor?.dataset.unique;
+                if (headingKey && !workshopSteps.has(headingKey)) workshopSteps.set(headingKey, step);
+                if (step.id) workshopSteps.set(step.id, step);
             }
             openWorkshopStep(location.hash.slice(1));
         }
