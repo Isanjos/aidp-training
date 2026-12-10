@@ -23,12 +23,7 @@
 1. No **Console OCI**, abra **☰ → Identity & Security → Compartments**.
 2. Abra o compartimento do workshop e clique em **Details → OCID → Copy**. Guarde o OCID para a etapa **A2**.
 
-<details markdown="1">
-<summary><strong>Ver onde clicar em Copy</strong></summary>
-
 ![Compartimentos do OCI. A seta aponta para o botão Copy ao lado do OCID ocultado.](images/iam-copiar-ocid.jpg)
-
-</details>
 
 <details markdown="1">
 <summary><strong>Administrador OCI · Configurar o acesso do grupo</strong></summary>
