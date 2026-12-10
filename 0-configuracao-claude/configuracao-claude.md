@@ -5,7 +5,7 @@
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:1em 0 1.5em;color:#213d34">
   <div style="flex:1 1 230px;background:#e8f2ed;border-radius:8px;padding:12px 14px">
     <strong><a href="#AVoucriareusaroAIDP">A · Vou criar e usar o AIDP</a></strong><br>
-    Confira o IAM → Crie a instância → Compartilhe e teste
+    Copie o OCID → Crie a instância → Compartilhe e teste
   </div>
   <div style="flex:1 1 230px;background:#eef2f8;border-radius:8px;padding:12px 14px">
     <strong><a href="#BVouusaroAIDPjcriado">B · Vou usar o AIDP já criado</a></strong><br>
@@ -18,21 +18,22 @@
 <details class="workshop-step" markdown="1">
 <summary><strong>Ver etapas A1 a A3</strong></summary>
 
-### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A1</span> Copie o OCID e confirme o IAM
+### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A1</span> Copie o OCID do compartimento
 
-- **Você:** em **Console OCI → ☰ → Identity & Security → Compartments**, abra o compartimento do workshop e clique em **Details → OCID → Copy**. Também dá para buscar o compartimento pelo nome na barra superior.
+1. No **Console OCI**, abra **☰ → Identity & Security → Compartments**.
+2. Abra o compartimento do workshop e clique em **Details → OCID → Copy**. Guarde o OCID para a etapa **A2**.
 
 <details markdown="1">
-<summary><strong>Ver o print do botão Copy</strong></summary>
+<summary><strong>Ver onde clicar em Copy</strong></summary>
 
 ![Compartimentos do OCI. A seta aponta para o botão Copy ao lado do OCID ocultado.](images/iam-copiar-ocid.jpg)
 
 </details>
 
-- **Administrador OCI:** em **Domains → seu domínio → Groups**, confirme que o criador e a turma estão no mesmo grupo.
-
 <details markdown="1">
-<summary><strong>Administrador · Criar a política pela primeira vez</strong></summary>
+<summary><strong>Administrador OCI · Configurar o acesso do grupo</strong></summary>
+
+Em **Identity & Security → Domains → seu domínio → Groups**, confira se o criador e a turma estão no mesmo grupo. Se precisar criar a política do workshop, siga os passos abaixo.
 
 1. Em **Identity & Security → Policies**, selecione o compartimento do workshop e clique em **Create Policy**.
 
