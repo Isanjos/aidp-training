@@ -26,8 +26,7 @@ No **Console OCI**, abra **☰ → Identity & Security → Compartments**. Selec
 
 ![Compartimentos do OCI. A seta aponta para o botão Copy ao lado do OCID ocultado.](images/iam-copiar-ocid.jpg)
 
-<details markdown="1">
-<summary><strong>Confira o grupo e configure a política</strong></summary>
+#### 2. Confira o grupo e configure a política
 
 Em **Identity & Security → Domains → seu domínio → Groups**, confira se o criador e a turma estão no mesmo grupo. Se precisar criar a política do workshop, siga os passos abaixo.
 
@@ -59,8 +58,6 @@ A primeira regra permite aos membros do grupo criar, alterar e excluir instânci
 allow group <SUBSTITUA AQUI> to read secret-bundles in compartment id <SUBSTITUA AQUI> where target.secret.id = '<SUBSTITUA AQUI>'
 </copy>
 ```
-
-</details>
 
 ### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A2</span> Crie a instância
 
