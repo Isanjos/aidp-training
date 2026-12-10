@@ -27,7 +27,7 @@ No **Console OCI**, abra **☰ → Identity & Security → Compartments**. Selec
 ![Compartimentos do OCI. A seta aponta para o botão Copy ao lado do OCID ocultado.](images/iam-copiar-ocid.jpg)
 
 <details markdown="1">
-<summary><strong>2. Confira o grupo e configure a política, se necessário</strong></summary>
+<summary><strong>Confira o grupo e configure a política</strong></summary>
 
 Em **Identity & Security → Domains → seu domínio → Groups**, confira se o criador e a turma estão no mesmo grupo. Se precisar criar a política do workshop, siga os passos abaixo.
 
