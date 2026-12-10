@@ -115,18 +115,6 @@ Se o OCI recusar a operação, informe a etapa e o erro retornado.
 2. **Envie os dados à turma.** [Veja onde copiar](#ParatodosOndecopiarosIDs) a região, o OCID da instância, o ID do workspace e o ID do cluster.
 3. **Teste com sua própria conta.** [Conecte seu Claude Code](#ParatodosConecteoClaudeaoAIDP) usando esses dados.
 
-<details markdown="1">
-<summary><strong>Só se o teste falhar por falta de acesso no Workbench</strong></summary>
-
-O `manage ai-data-platforms` vale para a instância no OCI. O Workbench controla o acesso ao workspace e ao cluster. Se o teste da turma passar, siga com o workshop.
-
-- **Workspace** → em **Workspaces → ⋯ → Permissions → New Permission**, conceda `USER` à turma.
-- **Cluster** → em **Compute → cluster → Permissions → New Permission**, conceda `Read` para consultar e anexar notebooks ou `Use` se a turma também for iniciar ou parar o cluster.
-
-[Permissões do Workbench](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/permissions-model.html)
-
-</details>
-
 </details>
 
 ## B. Vou usar o AIDP já criado
