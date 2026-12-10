@@ -18,15 +18,16 @@
 <details class="workshop-step" markdown="1">
 <summary><strong>Ver etapas A1 a A3</strong></summary>
 
-### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A1</span> Copie o OCID do compartimento
+### <span style="display:inline-block;background:#254e40;color:#fff;border-radius:5px;padding:.15em .45em;margin-right:.3em;font-weight:700;line-height:1.25">A1</span> Administrador OCI · Configurar o acesso do grupo
 
-1. No **Console OCI**, abra **☰ → Identity & Security → Compartments**.
-2. Abra o compartimento do workshop e clique em **Details → OCID → Copy**. Guarde o OCID para a etapa **A2**.
+#### 1. Copie o OCID do compartimento
+
+No **Console OCI**, abra **☰ → Identity & Security → Compartments**. Selecione o compartimento do workshop e clique em **Details → OCID → Copy**. Guarde o OCID para a etapa **A2**.
 
 ![Compartimentos do OCI. A seta aponta para o botão Copy ao lado do OCID ocultado.](images/iam-copiar-ocid.jpg)
 
 <details markdown="1">
-<summary><strong>Administrador OCI · Configurar o acesso do grupo</strong></summary>
+<summary><strong>2. Confira o grupo e configure a política, se necessário</strong></summary>
 
 Em **Identity & Security → Domains → seu domínio → Groups**, confira se o criador e a turma estão no mesmo grupo. Se precisar criar a política do workshop, siga os passos abaixo.
 
